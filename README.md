@@ -8,7 +8,32 @@ ContextBridge — An Intelligent Context Management and Optimization Platform fo
 
 ContextBridge là dự án Web Application trong lĩnh vực AI Engineering và Developer Tools, phát triển theo AI-Driven SDLC. Sản phẩm hướng tới việc quản lý tri thức dự án và xây dựng Context Package phù hợp với nhiệm vụ và token budget để dùng với các công cụ AI.
 
-Dự án đang ở **Phase 00 — Project Foundation**. Repository hiện chứa tài liệu và cấu trúc khởi đầu. Việc phát triển chức năng nghiệp vụ sẽ diễn ra ở các giai đoạn sau.
+Dự án đang ở **Phase 00 — Project Foundation**. Repository chứa tài liệu nền tảng và React SPA của CB-002B. Việc phát triển chức năng nghiệp vụ sẽ diễn ra ở các giai đoạn sau.
+
+## Chạy frontend
+
+Sử dụng Node.js 22.18.0 và npm 11.7.0. Chạy các lệnh dưới đây từ thư mục gốc của repository.
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Mở [http://localhost:5174](http://localhost:5174). Vite báo lỗi nếu cổng 5174 đang được sử dụng.
+
+Để kiểm tra điều hướng, mở trang chủ, truy cập [một đường dẫn không tồn tại](http://localhost:5174/kiem-tra-404), rồi tải lại trang. Trang báo không tìm thấy phải xuất hiện ở cả hai lần truy cập đường dẫn đó. Chọn **Về trang chủ** để quay lại trang chủ.
+
+Chạy các lệnh sau trong `frontend/` để kiểm tra và build.
+
+```powershell
+npm run lint
+npm run format:check
+npm run typecheck
+npm run build
+```
+
+`npm run format` định dạng mã nguồn. Kết quả build nằm trong `frontend/dist/`.
 
 ## Tài liệu dự án
 

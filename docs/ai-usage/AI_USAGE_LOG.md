@@ -16,3 +16,26 @@
 - **Codex:** Cập nhật ba tài liệu theo yêu cầu và trực tiếp kiểm chứng repository.
 - **Kết quả kiểm chứng:** Đã đối chiếu nội dung ba file với yêu cầu CB-001-R1 và xác minh 14 liên kết nội bộ trong 8 tài liệu Markdown. `git diff --check HEAD` không phát hiện lỗi whitespace. Git status và diff xác nhận chỉ ba tài liệu được yêu cầu có thay đổi, chưa stage.
 - **Kết quả nghiệm thu:** Đã hoàn thành các kiểm tra để ghi nhận CB-001 là Accepted trong [PROJECT_STATUS.md](../00-project/PROJECT_STATUS.md). CB-002 đang chờ Project Owner giao.
+
+## 2026-12-18 — CB-002A
+
+- **Codex:** Đọc tài liệu Phase 00, kiểm tra trực tiếp workspace Windows và đối chiếu tài liệu chính thức để lập kế hoạch Technical Foundation. Các đề xuất phiên bản và kế hoạch đang chờ Project Owner review.
+- **Repository trước cập nhật:** Git root tại ContextBridge, nhánh `main` theo dõi `origin/main`, HEAD `f25a573`, working tree sạch. CB-001 là Accepted. `frontend/`, `backend/` và `infrastructure/` chỉ có `.gitkeep`. Các file văn bản có LF trong index và working tree. `core.autocrlf=true` ở system và global, chưa có `.gitattributes`.
+- **Công cụ:** Windows 11 x64 build 26300, Windows PowerShell 5.1.26100.10248, Git 2.55.0.windows.5. `java` và `javac` chạy bản 17.0.16, khớp với `JAVA_HOME`. Không tìm thấy `mvn` trên PATH. Node.js 22.18.0 và npm 11.7.0 chạy được. Docker CLI 29.7.2 và Compose v5.4.0 chạy được. Docker Engine chưa xác minh được vì context `desktop-linux` không kết nối được qua named pipe.
+- **Cổng TCP:** `[::1]:5173` do `node` (PID 11556) lắng nghe, `127.0.0.1:8080` do `java` (PID 8944) lắng nghe. Chưa thấy socket Listen hoặc Bound ở `5432`, `5174` và `8081` tại lúc kiểm tra.
+- **Giới hạn kiểm chứng:** Đối chiếu yêu cầu runtime và metadata phiên bản từ nguồn chính thức. Chưa chạy build, resolve dependency, Docker image hoặc kết nối database của ContextBridge. Chỉ cập nhật nhật ký này.
+
+## 2026-12-18 — Cập nhật quyết định về công cụ build backend
+
+- **Project Owner:** Phê duyệt Gradle thay Maven, Kotlin DSL (`build.gradle.kts`) và Gradle Wrapper. Tiếp tục dùng Java 21, Spring Boot và định hướng Modular Monolith. Backend bắt đầu dưới dạng Gradle single-project build. Chỉ xem xét Gradle multi-project build khi có nhu cầu thực tế.
+- **Codex:** Ghi quyết định và lý do vào [TECH_STACK.md](../00-project/TECH_STACK.md) và [DECISION_LOG.md](../adr/DECISION_LOG.md). CB-002B không bao gồm khởi tạo backend. Các yêu cầu frontend và phạm vi đã giao của CB-002B tiếp tục áp dụng.
+- **Kết quả kiểm chứng:** Đối chiếu nội dung ba tài liệu với quyết định của Project Owner. `git diff --check` không phát hiện lỗi whitespace. Git status chỉ ghi nhận ba tài liệu được yêu cầu. `frontend/` và `backend/` đều chỉ có `.gitkeep`.
+- **Việc cần xác minh trước CB-002C:** Kiểm tra phiên bản Gradle dự kiến với Java 21, phiên bản Spring Boot dự kiến và định hướng tích hợp Spring AI. Chưa chốt phiên bản Gradle trong lần cập nhật tài liệu này.
+
+## 2026-12-18 — CB-002B Frontend Foundation
+
+- **Project Owner:** Nghiệm thu CB-002A và xác nhận Cross-session Context Test đạt yêu cầu định tính trên cả 8 tiêu chí. Kết quả cho thấy AI Agent có thể tái tạo ngữ cảnh từ repository. Khả năng ghi nhớ toàn bộ hội thoại giữa các phiên nằm ngoài kết luận của thử nghiệm.
+- **Codex:** Kiểm tra metadata phiên bản ổn định và các ràng buộc Node.js, peer dependency trước khi cài đặt. Khởi tạo React SPA với hai trang nền tảng, tích hợp Tailwind CSS, cấu hình kiểm tra mã nguồn và chuẩn hóa line ending. Ghi phiên bản thực tế trong [TECH_STACK.md](../00-project/TECH_STACK.md).
+- **Kiểm chứng cài đặt và build:** `npm ci --engine-strict --strict-peer-deps`, `npm run lint`, `npm run format:check`, `npm run typecheck` và `npm run build` đều thành công. `npm ls --depth=0` xác nhận các dependency trực tiếp.
+- **Kiểm chứng trình duyệt:** Vite khởi chạy tại `localhost:5174`. Chrome headless hiển thị Home và NotFound, giữ NotFound khi tải lại đường dẫn lồng nhau, điều hướng về Home trong SPA và áp dụng CSS Tailwind. Phiên Vite thứ hai báo lỗi khi cổng 5174 đã được dùng.
+- **Kiểm chứng repository:** `git diff --check` và kiểm tra whitespace bổ sung cho file mới đều đạt. `git check-attr` và `git hash-object` xác nhận quy tắc line ending và bảo toàn mẫu nhị phân. Thư mục backend vẫn chỉ có `.gitkeep`. CB-002B đang chờ Project Owner review.
