@@ -21,6 +21,7 @@ React SPA hiện dùng `BrowserRouter` và `Routes`, với Home kỹ thuật ở
 | `/workspaces/:workspaceId/knowledge/:documentId/edit` | WorkspaceLayout | Tái sử dụng S04 ở chế độ sửa. |
 | `/workspaces/:workspaceId/studio` | WorkspaceLayout | S05 và S13. Mở Review sau khi fixture sinh gói có dữ liệu hợp lệ. |
 | `/workspaces/:workspaceId/packages/:packageId/review` | WorkspaceLayout | S06 và S14. Back to Build giữ task và ngân sách trong phiên demo. |
+| `/design-system` | Preview nội bộ đã triển khai ở CB-004A | Bảng màu, kiểu chữ, primitives và trạng thái UI mẫu. |
 | `*` | NotFound | Link về entry phù hợp. ID workspace/document/package thiếu hoặc sai scope hiển thị thông báo không tìm thấy cùng lối quay lại. |
 
 Dùng nhóm `Route` lồng và `Outlet` theo Declarative Mode. Ngữ cảnh phiên demo chỉ chọn luồng điều hướng và fixture. Kiểm tra quyền thật sẽ thuộc backend. Các trạng thái loading, empty, lỗi, vượt budget và copy thành công hiển thị tại route chính. Nếu cần chọn fixture để demo, dùng một điều khiển demo rõ nhãn. History S07 và Playground/Evaluation S08 chỉ mở khi phạm vi có điều kiện được duyệt. TokenPilot, Integrations và Settings chưa có route nghiệp vụ trong đề xuất này. Cách dùng nhãn Packages, Explore và Settings trong sidebar cần PO chốt.
@@ -40,7 +41,7 @@ frontend/src/
 ├── main.tsx
 ├── app/                   App và route composition
 ├── pages/                 Sắp xếp màn hình theo route hiện có
-├── styles/                index.css và theme.css
+├── styles/                index.css và tokens.css
 ├── components/
 │   ├── ui/                 Primitive và shared UI đã dùng lặp lại
 │   └── layout/             AuthLayout, AppShell, WorkspaceLayout
@@ -56,7 +57,7 @@ Chỉ tạo thư mục khi xuất hiện component/file đầu tiên. Giữ comp
 | --- | --- |
 | `DemoSession` | `userId`, `displayName`, trạng thái signed in/expired. Không chứa mật khẩu, token xác thực hoặc dữ liệu thực. |
 | `Workspace` | `id`, `name`, `description`, `ownerId`. Tài liệu, request và package thuộc workspace. |
-| `KnowledgeDocument` | `id`, `workspaceId`, `title`, `type`, `sourceRef`, `version`, `ingestionStatus`, `approvalStatus`, `updatedAt`. Tách tiến trình ingest khỏi hiệu lực và phê duyệt. |
+| `KnowledgeDocument` | `id`, `workspaceId`, `title`, `type`, `sourceRef`, `version`, `processingStatus`, `approvalStatus`, `lifecycleStatus`, `updatedAt`. Ba trục độc lập. |
 | `DocumentChunk` | `id`, `documentId`, `ordinal`, `excerpt`, `estimatedTokens`. Dùng dữ liệu tham chiếu thay vì vector thật. |
 | `ContextRequest` | `id`, `workspaceId`, `task`, `tokenBudget`, `filters`. |
 | `RetrievedCandidate` | `chunkId`, `rank`, `estimatedTokens`, `included`, lý do loại. Score minh họa nếu hiển thị. |
@@ -92,12 +93,20 @@ Dự án bắt đầu 14/12/2026, bảo vệ 18/01/2027, giảng viên Nguyễn 
 - Kiểm tra trực quan trên desktop, laptop và viewport hẹp theo tiêu chí đã thống nhất. Kiểm tra Tab, focus, lỗi form, trạng thái thao tác và route trực tiếp, reload, NotFound.
 - Lint, format check, typecheck và build chạy thành công trên stack hiện tại. Báo kết quả kiểm chứng tách khỏi nghiệm thu nghiệp vụ F01–F08.
 
+## Quyết định CB-004A đã đối chiếu
+
+- **Tri thức.** Processing gồm Pending, Processing, Ready, Failed. Approval gồm Draft, Approved. Lifecycle gồm Active, Superseded, Archived. Approved & current chỉ nhận tài liệu đồng thời Ready, Approved, Active. BR02 yêu cầu Ready cho truy xuất mặc định. BR03 ưu tiên bản duyệt còn hiệu lực. Bộ lọc cụ thể tương thích với hai quy tắc đó. Mẫu S05 còn hiển thị AGENTS.md với nhãn Ready trong danh sách được chọn. Fixture triển khai cần ghi đủ ba trạng thái và áp dụng quy tắc mới.
+- **Ngân sách.** Dùng số nguyên, mặc định 2.000. Mốc tối thiểu **đề xuất** cho prototype là 100 token. Chưa đặt tối đa và chưa chọn tokenizer. S05 và S13 minh họa ngưỡng khác nhau. BR04 chỉ yêu cầu số dương và cách đếm có nhãn rõ, nên đề xuất 100 là một ràng buộc prototype bổ sung. BR06 yêu cầu tính lại khi sửa hoặc đổi nguồn. Giữ ràng buộc bắt buộc, báo thiếu ngân sách và cho phép điều chỉnh. Khóa copy/export khi vượt ngân sách hoặc cần tính lại.
+- **Đầu ra.** Markdown và Copy to Clipboard là ưu tiên MVP. Use case export và F08 trong đặc tả cho phép sao chép hoặc xuất theo định dạng hỗ trợ, chưa cố định định dạng. `.txt` xuất hiện trong Stitch và chưa được chốt là bộ bàn giao MVP. BR07 yêu cầu tách nội dung tự sửa khỏi trích dẫn có nguồn.
+- **Kiến trúc và UI.** Workspace-scoped routing và tổ chức feature-oriented theo nhu cầu đã được xác nhận. Chi tiết từng URL vẫn là đề xuất. Sidebar desktop rộng 248 px, viewport hẹp dùng drawer, thao tác xóa dùng confirmation dialog chung. Mục Planned phải thể hiện đúng trạng thái. Dùng HTML/PNG khi thiếu sticker sheet. Triển khai App Shell và routing nghiệp vụ thuộc CB-004B trở đi.
+
+Preview CB-004A minh họa các nhãn của ba trục tri thức. Logic truy xuất, đếm token và export sẽ được thực hiện theo nhiệm vụ nghiệp vụ tương ứng.
+
 ## Điểm chờ quyết định
 
-1. **Nguồn đủ điều kiện.** S05 bật Approved & current nhưng ví dụ vẫn chọn AGENTS.md mang nhãn Ready. Chốt cách kết hợp Ready, Approved, Active, Superseded và xử lý nguồn xung đột.
-2. **Ngân sách và export.** S05 khai báo input tối thiểu 100, bước 100. S13 yêu cầu số nguyên dương và dùng min 1. Chốt giá trị hợp lệ, tokenizer/phương thức ước lượng, quy tắc giữ ràng buộc bắt buộc, hành vi ở đúng ngưỡng và đầu ra .md/.txt. Đặc tả vẫn ghi cần chốt định dạng export và phiên bản tài liệu.
-3. **Auth và quyền.** Xác nhận chính sách mật khẩu và Remember this device, session expired, lối vào mặc định và điều kiện workspace trống. Mẫu Stitch chỉ mô tả trình diễn.
-4. **Điều hướng và quản trị.** Chốt Packages tách History hay dùng nhãn Planned, Explore/Settings hiển thị thế nào, có preselect nguồn từ detail hay không, hành vi xóa, reference/version và re-index.
-5. **Thiết kế.** Chốt sidebar hẹp, sticker sheets còn thiếu nếu có, font/icon và mẫu xác nhận xóa. Xác nhận ngôn ngữ UI trước khi chuẩn hóa copy.
+1. **Kỹ thuật token.** Chốt tokenizer, giới hạn tối đa và định dạng cụ thể sau khi có kịch bản tích hợp. Giá trị tối thiểu 100 hiện là đề xuất prototype.
+2. **Auth và quyền.** Xác nhận chính sách mật khẩu và Remember this device, session expired, lối vào mặc định và điều kiện workspace trống. Mẫu Stitch chỉ mô tả trình diễn.
+3. **Điều hướng và quản trị.** Chốt cách hiển thị Packages/History, Explore/Settings, preselect nguồn, phạm vi xóa, reference/version và re-index.
+4. **Thiết kế.** Chốt tệp font/icon phân phối cùng frontend và ngôn ngữ UI chính thức.
 
 Nguồn nghiệp vụ đối chiếu. [Tài liệu đặc tả](https://docs.google.com/document/d/1FEIWSJ73qibD5mHfayHFY03sQ5g5utNDapk6fkY2Pto/edit) · [Báo cáo quản lý dự án](https://docs.google.com/spreadsheets/d/1kZdGlWCcDmsLfeUVAw2KZ-Yx_ej2zrwM/edit) · [Dự án Stitch](https://stitch.google.com/projects/10047721118878081103) · [Bản export trong repository](stitch_contextbridge_ui_prototype/)

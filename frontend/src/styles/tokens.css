@@ -1,0 +1,127 @@
+@theme static {
+  --color-cb-primary: #c7f464;
+  --color-cb-on-primary: #163e34;
+  --color-cb-primary-container: #ecf9c7;
+  --color-cb-on-primary-container: #163e34;
+  --color-cb-secondary: #163e34;
+  --color-cb-on-secondary: #ffffff;
+  --color-cb-secondary-container: #e5ece8;
+  --color-cb-on-secondary-container: #163e34;
+  --color-cb-tertiary: #ff795e;
+  --color-cb-on-tertiary: #172924;
+  --color-cb-tertiary-container: #ffe8e3;
+  --color-cb-on-tertiary-container: #9d332b;
+  --color-cb-success: #0f766e;
+  --color-cb-on-success: #ffffff;
+  --color-cb-success-container: #ddf3e8;
+  --color-cb-on-success-container: #163e34;
+  --color-cb-warning: #b45309;
+  --color-cb-on-warning: #ffffff;
+  --color-cb-warning-container: #fef3c7;
+  --color-cb-on-warning-container: #78350f;
+  --color-cb-error: #9d332b;
+  --color-cb-on-error: #ffffff;
+  --color-cb-error-container: #ffe8e3;
+  --color-cb-on-error-container: #9d332b;
+  --color-cb-background: #f8f7f2;
+  --color-cb-on-background: #172924;
+  --color-cb-surface: #f8f7f2;
+  --color-cb-surface-lowest: #ffffff;
+  --color-cb-surface-low: #f4f5ef;
+  --color-cb-surface-container: #f1f3ec;
+  --color-cb-surface-high: #e6eae0;
+  --color-cb-on-surface: #172924;
+  --color-cb-on-surface-variant: #55655b;
+  --color-cb-outline: #69786f;
+  --color-cb-outline-variant: #e1e5dc;
+
+  --font-cb-heading: Manrope, system-ui, sans-serif;
+  --font-cb-body: Inter, system-ui, sans-serif;
+  --font-cb-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-cb-display: 2rem;
+  --text-cb-display--line-height: 2.5rem;
+  --text-cb-display--font-weight: 700;
+  --text-cb-display--letter-spacing: -0.6px;
+  --text-cb-headline-lg: 1.75rem;
+  --text-cb-headline-lg--line-height: 2.25rem;
+  --text-cb-headline-lg--font-weight: 600;
+  --text-cb-headline-lg--letter-spacing: -0.4px;
+  --text-cb-headline-md: 1.375rem;
+  --text-cb-headline-md--line-height: 1.875rem;
+  --text-cb-headline-md--font-weight: 600;
+  --text-cb-headline-md--letter-spacing: -0.3px;
+  --text-cb-title-lg: 1.125rem;
+  --text-cb-title-lg--line-height: 1.625rem;
+  --text-cb-title-lg--font-weight: 600;
+  --text-cb-title-lg--letter-spacing: -0.2px;
+  --text-cb-title-md: 1rem;
+  --text-cb-title-md--line-height: 1.375rem;
+  --text-cb-title-md--font-weight: 600;
+  --text-cb-title-md--letter-spacing: -0.1px;
+  --text-cb-body-lg: 1rem;
+  --text-cb-body-lg--line-height: 1.5rem;
+  --text-cb-body-lg--font-weight: 400;
+  --text-cb-body-md: 0.9375rem;
+  --text-cb-body-md--line-height: 1.375rem;
+  --text-cb-body-md--font-weight: 400;
+  --text-cb-body-sm: 0.875rem;
+  --text-cb-body-sm--line-height: 1.25rem;
+  --text-cb-body-sm--font-weight: 400;
+  --text-cb-label-lg: 0.875rem;
+  --text-cb-label-lg--line-height: 1.25rem;
+  --text-cb-label-lg--font-weight: 500;
+  --text-cb-label-sm: 0.8125rem;
+  --text-cb-label-sm--line-height: 1.125rem;
+  --text-cb-label-sm--font-weight: 500;
+  --text-cb-label-sm--letter-spacing: 0.1px;
+  --text-cb-label-xs: 0.75rem;
+  --text-cb-label-xs--line-height: 1rem;
+  --text-cb-label-xs--font-weight: 600;
+  --text-cb-label-xs--letter-spacing: 0.4px;
+  --text-cb-mono-md: 0.875rem;
+  --text-cb-mono-md--line-height: 1.375rem;
+  --text-cb-mono-md--font-weight: 400;
+  --text-cb-mono-sm: 0.8125rem;
+  --text-cb-mono-sm--line-height: 1.125rem;
+  --text-cb-mono-sm--font-weight: 500;
+
+  --spacing-cb-xs: 0.25rem;
+  --spacing-cb-sm: 0.5rem;
+  --spacing-cb-md: 1rem;
+  --spacing-cb-lg: 1.5rem;
+  --spacing-cb-xl: 2rem;
+  --spacing-cb-control: 2.75rem;
+  --spacing-cb-sidebar: 248px;
+  --spacing-cb-content: 1160px;
+
+  --radius-cb-chip: 10px;
+  --radius-cb-input: 14px;
+  --radius-cb-form: 18px;
+  --radius-cb-card: 24px;
+  --radius-cb-pill: 9999px;
+
+  --ease-cb-state: ease-out;
+  --ease-cb-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-cb-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+:root {
+  --cb-state-duration: 120ms;
+  --cb-enter-duration: 200ms;
+  --cb-exit-duration: 150ms;
+  --cb-border-width: 1px;
+  --cb-focus-ring: var(--color-cb-secondary);
+  --cb-focus-halo: var(--color-cb-primary);
+  --cb-focus-width: 2px;
+  --cb-focus-offset: 3px;
+  --cb-focus-shadow: 0 0 0 var(--cb-focus-offset) var(--cb-focus-halo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cb-state-duration: 0ms;
+    --cb-enter-duration: 0ms;
+    --cb-exit-duration: 0ms;
+  }
+}

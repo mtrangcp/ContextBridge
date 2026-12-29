@@ -1,6 +1,6 @@
 # Citrus Bridge — Quy chuẩn giao diện
 
-Citrus Bridge là nguồn tham chiếu UI/UX Project Owner đã phê duyệt. Tài liệu này đối chiếu quy chuẩn Markdown với HTML và PNG, rồi đề xuất cách đưa quy chuẩn vào Tailwind CSS 4. [Design System gốc](stitch_contextbridge_ui_prototype/contextbridge_design_system.md) · [Danh mục màn hình](UI_SCREEN_INVENTORY.md)
+Citrus Bridge là Design System chính thức do Project Owner phê duyệt. Tài liệu này đối chiếu quy chuẩn Markdown với HTML và PNG, đồng thời ghi cách sử dụng nền tảng đã triển khai ở CB-004A. [Design System gốc](stitch_contextbridge_ui_prototype/contextbridge_design_system.md) · [Danh mục màn hình](UI_SCREEN_INVENTORY.md)
 
 ## Màu chính thức
 
@@ -61,11 +61,17 @@ Dùng JetBrains Mono và `tabular-nums` cho token, file path, ID, phiên bản v
 
 Mốc kiểm tra đề xuất là desktop 1440×900, laptop 1280 px và một viewport hẹp. Ở viewport hẹp, ưu tiên nội dung một cột, sidebar thu gọn và cuộn ngang riêng cho bảng. Kiểm tra bàn phím, focus và thông báo trạng thái sau khi có React UI. PNG desktop chỉ xác minh bố cục tĩnh. [Mẫu Hub](stitch_contextbridge_ui_prototype/3._knowledge_hub/screen.png) · [Mẫu quản lý workspace](stitch_contextbridge_ui_prototype/10._workspace_management_f02/screen.png) · [Mẫu ngân sách](stitch_contextbridge_ui_prototype/14._context_package_budget_export_states_f06_f08/screen.png)
 
-## Ánh xạ Tailwind CSS 4 đề xuất cho CB-004A
+## Nền tảng Tailwind CSS 4 đã triển khai
 
-- Giữ một stylesheet token, ví dụ `src/styles/theme.css`, được nạp từ global CSS. Dùng biến CSS theo vai trò cho màu và các kích thước thực tế, ví dụ `--cb-primary`, `--cb-surface`, `--cb-sidebar-width`.
-- Dùng `@theme inline` để ánh xạ vai trò dùng trong utilities, ví dụ `--color-brand-action: var(--cb-primary)`. Dùng namespace `--font-*`, `--text-*` cùng line-height và font-weight tương ứng, `--radius-*` và `--spacing-*` cho giá trị thiết kế. Chọn tên như `--radius-cb-card` để các primitive có thể dùng chung mà không đổi ý nghĩa bất ngờ của utilities có sẵn.
-- Tách base body/font/focus và biến thể của component. Chỉ gom những mẫu xuất hiện lặp lại trong Core. HTML export dùng cấu hình CDN và có khai báo dark mode, trong khi quy chuẩn và PNG mô tả warm light theme. Dark mode chưa nằm trong kế hoạch hiện tại.
-- Design System Markdown dẫn đến năm sticker sheet Badge, Button, Card, Input Field và Table trong `components/`. Export được cung cấp chưa có thư mục này. Đối chiếu theo component xuất hiện lặp lại trong các màn hình, rồi xin Project Owner xác nhận các mẫu có khác biệt.
+- `tokens.css` khai báo `@theme static` với namespace `cb` cho utilities như `bg-cb-primary`, `text-cb-body-md`, `rounded-cb-card`, `gap-cb-md`. Component dùng role và token dùng chung. Motion và focus có biến CSS riêng, với thời lượng hiệu ứng bằng 0 khi người dùng bật reduced motion.
+- `index.css` nạp Tailwind Preflight và token, thiết lập font, nền, chữ, màu selection, focus-visible và style chung của trường nhập. Trường nhập và nút dùng chiều cao tối thiểu 44 px. Focus ring dùng pine kèm halo citron. Border điều khiển dùng outline có tương phản rõ hơn viền phân cách trong mẫu. Shadow hiện có là focus halo, còn shadow bề mặt nổi sẽ chốt khi thiết kế dialog/drawer.
+- `Button` có primary, secondary, outline, danger và disabled. `Input`/`Textarea` dùng chung kiểu control và native attributes. `FormField` cấp ID, liên kết label, helper và lỗi bằng `aria-describedby` / `aria-invalid`. `Card` dùng surface trắng, radius 24 px. `Badge` hỗ trợ neutral, success, warning và error với nhãn chữ.
+- `/design-system` là preview nội bộ. App Shell ở nhiệm vụ sau dùng sidebar 248 px trên desktop, drawer ở màn hình hẹp, và dialog dùng chung để xác nhận xóa. Giữ nhãn Planned cho tính năng chưa triển khai.
 
-Các điểm cần quyết định gồm cấu trúc sidebar hẹp, mục Planned hiện hoặc ẩn, gói font/icon, mẫu confirm và contrast của các biến thể nhỏ. [Kế hoạch triển khai](UI_IMPLEMENTATION_PLAN.md)
+[Token CSS](../../../frontend/src/styles/tokens.css) · [Global styles](../../../frontend/src/styles/index.css) · [UI primitives](../../../frontend/src/components/ui/) · [Trang preview](../../../frontend/src/pages/DesignSystemPage.tsx) · [Tài liệu Tailwind theme](https://tailwindcss.com/docs/theme)
+
+### Font và độ khớp thiết kế
+
+Manrope, Inter và JetBrains Mono đứng đầu các font stack tương ứng. Nếu máy chưa cài các family này, trình duyệt dùng `system-ui` hoặc `ui-monospace` và generic fallback. Preview hiện chưa đóng gói font, gọi CDN hay thêm package. Nếu được duyệt, đề xuất tự phục vụ WOFF2 chính thức kèm thông báo giấy phép, kiểm tra các weight dùng thực tế và dấu tiếng Việt. Giấy phép của ba font đã được đối chiếu là SIL OFL 1.1. [Manrope](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt) · [Inter](https://github.com/rsms/inter/blob/master/LICENSE.txt) · [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt)
+
+Design System gốc dẫn đến năm sticker sheet chưa có trong export. CB-004A dùng HTML/PNG hiện có để đối chiếu các mẫu lặp lại, đúng nguồn tham chiếu Project Owner đã chọn.

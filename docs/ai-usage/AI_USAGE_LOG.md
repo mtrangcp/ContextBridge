@@ -46,3 +46,10 @@
 - **Codex:** Đọc tĩnh 14 HTML và Design System Markdown, đối chiếu trực quan 14 PNG. Đọc đặc tả trên Google Docs và nội dung báo cáo quản lý trên Google Drive. Dự án Stitch trực tuyến chưa đọc được qua công cụ truy cập. Bản export local là nguồn thiết kế đã kiểm chứng.
 - **Đầu ra:** [Danh mục màn hình](../03-design/ui-ux/UI_SCREEN_INVENTORY.md), [phân tích Design System](../03-design/ui-ux/UI_DESIGN_SYSTEM.md) và [kế hoạch triển khai](../03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md). Đồng bộ trạng thái nghiệm thu, tầm nhìn, backlog và các quyết định đã xác nhận. Kiến trúc UI, route và mock data là đề xuất.
 - **Kiểm chứng:** Đối chiếu mã T07 và T22–T28 với báo cáo quản lý. Kiểm tra liên kết nội bộ, Git diff, whitespace và so sánh SHA-256 của 29 tệp Stitch trước và sau cập nhật. CB-003B hoàn thành và chờ Project Owner review.
+
+## 2026-12-29 — CB-004A / T24
+
+- **Project Owner:** Nghiệm thu CB-003B, xác nhận Citrus Bridge, hướng feature-oriented với workspace-scoped routing, sidebar/drawer và dialog xác nhận xóa. Làm rõ ba trục trạng thái tri thức, ngân sách và ưu tiên Markdown/Copy to Clipboard.
+- **Codex:** Đối chiếu đặc tả, đọc quy chuẩn và export Stitch, triển khai token Tailwind CSS 4, global styles, Button, Input, Textarea, Card, Badge, FormField và preview `/design-system`. CB-004A dành cho Design System và preview nội bộ. Nghiệp vụ và App Shell thuộc các nhiệm vụ sau.
+- **Kiểm chứng:** `npm run lint`, `npm run typecheck`, `npm run format:check` và `npm run build` đạt. Chrome headless kiểm tra preview, Home và NotFound ở localhost:5174. Đã đối chiếu computed styles, validation, disabled, Tab/Shift+Tab/Space, reduced motion và overflow tại 1440, 390 và 320 px. Trình duyệt không ghi lỗi JavaScript. Có một phản hồi 404 cho favicon.
+- **Giới hạn:** Máy kiểm tra dùng fallback hệ thống, vì dự án chưa đóng gói font Manrope, Inter và JetBrains Mono. Đã đối chiếu giấy phép SIL OFL 1.1. CB-004A hoàn thành và chờ Project Owner review.

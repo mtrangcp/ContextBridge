@@ -1,7 +1,67 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-cb-background font-cb-body text-cb-body-md text-cb-on-background;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-cb-heading);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-cb-mono);
+  }
+
+  input,
+  textarea,
+  select {
+    accent-color: var(--color-cb-secondary);
+    caret-color: var(--color-cb-secondary);
+  }
+
+  ::selection {
+    background-color: var(--color-cb-primary-container);
+    color: var(--color-cb-on-primary-container);
+  }
+
+  :focus-visible {
+    outline: var(--cb-focus-width) solid var(--cb-focus-ring);
+    outline-offset: var(--cb-focus-offset);
+    box-shadow: var(--cb-focus-shadow);
+  }
+}
+
+@layer components {
+  .cb-control {
+    @apply min-h-cb-control w-full min-w-0 rounded-cb-input bg-cb-surface-lowest px-cb-md py-cb-sm text-cb-body-md text-cb-on-surface;
+    border: var(--cb-border-width) solid var(--color-cb-outline);
+    transition: border-color var(--cb-state-duration) var(--ease-cb-state);
+  }
+
+  .cb-control::placeholder {
+    color: var(--color-cb-on-surface-variant);
+  }
+
+  .cb-control[aria-invalid="true"] {
+    border-color: var(--color-cb-error);
+    background-color: var(--color-cb-error-container);
+  }
+
+  .cb-control:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-cb-surface-high);
+    color: var(--color-cb-on-surface-variant);
   }
 }
