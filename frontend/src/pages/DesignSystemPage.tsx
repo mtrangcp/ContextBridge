@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router";
+import { BrandLogo } from "../components/BrandLogo";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -50,18 +50,7 @@ export function DesignSystemPage() {
     <>
       <header className="border-b border-cb-outline-variant bg-cb-surface-lowest">
         <div className="mx-auto flex max-w-cb-content flex-wrap items-center justify-between gap-cb-md px-cb-md py-cb-md sm:px-cb-xl">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-cb-sm rounded-cb-input text-cb-title-md text-cb-secondary"
-          >
-            <span
-              aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-cb-chip bg-cb-secondary"
-            >
-              <span className="size-3 rounded-cb-pill border-2 border-cb-primary" />
-            </span>
-            ContextBridge
-          </Link>
+          <BrandLogo />
           <Badge>Bản xem trước nội bộ</Badge>
         </div>
       </header>

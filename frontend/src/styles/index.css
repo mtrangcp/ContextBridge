@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./tokens.css";
 
 @layer base {
@@ -8,6 +9,10 @@
 
   body {
     @apply bg-cb-background font-cb-body text-cb-body-md text-cb-on-background;
+  }
+
+  body:has(.cb-workspace-drawer[open]) {
+    overflow: hidden;
   }
 
   h1,
@@ -44,6 +49,14 @@
 }
 
 @layer components {
+  .cb-workspace-drawer::backdrop {
+    background-color: color-mix(
+      in srgb,
+      var(--color-cb-on-surface) 46%,
+      transparent
+    );
+  }
+
   .cb-control {
     @apply min-h-cb-control w-full min-w-0 rounded-cb-input bg-cb-surface-lowest px-cb-md py-cb-sm text-cb-body-md text-cb-on-surface;
     border: var(--cb-border-width) solid var(--color-cb-outline);

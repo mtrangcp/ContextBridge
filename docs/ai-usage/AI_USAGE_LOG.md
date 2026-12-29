@@ -53,3 +53,10 @@
 - **Codex:** Đối chiếu đặc tả, đọc quy chuẩn và export Stitch, triển khai token Tailwind CSS 4, global styles, Button, Input, Textarea, Card, Badge, FormField và preview `/design-system`. CB-004A dành cho Design System và preview nội bộ. Nghiệp vụ và App Shell thuộc các nhiệm vụ sau.
 - **Kiểm chứng:** `npm run lint`, `npm run typecheck`, `npm run format:check` và `npm run build` đạt. Chrome headless kiểm tra preview, Home và NotFound ở localhost:5174. Đã đối chiếu computed styles, validation, disabled, Tab/Shift+Tab/Space, reduced motion và overflow tại 1440, 390 và 320 px. Trình duyệt không ghi lỗi JavaScript. Có một phản hồi 404 cho favicon.
 - **Giới hạn:** Máy kiểm tra dùng fallback hệ thống, vì dự án chưa đóng gói font Manrope, Inter và JetBrains Mono. Đã đối chiếu giấy phép SIL OFL 1.1. CB-004A hoàn thành và chờ Project Owner review.
+
+## 2026-12-29 — CB-004B / T25
+
+- **Project Owner:** Nghiệm thu CB-004A. Giữ stack và cổng 5174, phê duyệt WOFF2 self-hosted, favicon/wordmark Stitch, App Layout, Auth Layout tách riêng và workspace-scoped routing với drawer ở màn hẹp.
+- **Codex:** Đối chiếu Stitch S01, S02, S03, S05 và S09. Triển khai logo, favicon, sáu tệp WOFF2 và ba thông báo OFL, layout dùng chung, breadcrumb, sidebar/drawer và bảy màn hình placeholder. Chỉ chấp nhận workspace ID và package ID demo đã khai báo. Tính năng Planned hiển thị dưới dạng nhãn tĩnh. [Route map thực tế](../03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md) · [Font và nhận diện](../03-design/ui-ux/UI_DESIGN_SYSTEM.md)
+- **Kiểm chứng:** `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build` đạt. Chrome headless xác nhận các route, tải lại, NotFound với ID lạ, active state, breadcrumb, sidebar 248 px và drawer ở 1440×900, 1024×768, 390×844, 320×800. Kiểm tra Escape, focus, chuyển route, khóa nền, font thực tế và favicon thành công. Không thấy tràn ngang, lỗi JavaScript hoặc tài nguyên lỗi khi kiểm tra.
+- **Bàn giao:** CB-004B Completed — Pending Project Owner Review. Nhiệm vụ dự kiến sau review là CB-004D Part 1 / T27 để chuẩn bị fixture dùng chung. T27 và F01–F16 chưa được nghiệm thu từ công việc layout.

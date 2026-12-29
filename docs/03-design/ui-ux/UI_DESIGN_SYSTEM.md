@@ -66,12 +66,22 @@ Mốc kiểm tra đề xuất là desktop 1440×900, laptop 1280 px và một vi
 - `tokens.css` khai báo `@theme static` với namespace `cb` cho utilities như `bg-cb-primary`, `text-cb-body-md`, `rounded-cb-card`, `gap-cb-md`. Component dùng role và token dùng chung. Motion và focus có biến CSS riêng, với thời lượng hiệu ứng bằng 0 khi người dùng bật reduced motion.
 - `index.css` nạp Tailwind Preflight và token, thiết lập font, nền, chữ, màu selection, focus-visible và style chung của trường nhập. Trường nhập và nút dùng chiều cao tối thiểu 44 px. Focus ring dùng pine kèm halo citron. Border điều khiển dùng outline có tương phản rõ hơn viền phân cách trong mẫu. Shadow hiện có là focus halo, còn shadow bề mặt nổi sẽ chốt khi thiết kế dialog/drawer.
 - `Button` có primary, secondary, outline, danger và disabled. `Input`/`Textarea` dùng chung kiểu control và native attributes. `FormField` cấp ID, liên kết label, helper và lỗi bằng `aria-describedby` / `aria-invalid`. `Card` dùng surface trắng, radius 24 px. `Badge` hỗ trợ neutral, success, warning và error với nhãn chữ.
-- `/design-system` là preview nội bộ. App Shell ở nhiệm vụ sau dùng sidebar 248 px trên desktop, drawer ở màn hình hẹp, và dialog dùng chung để xác nhận xóa. Giữ nhãn Planned cho tính năng chưa triển khai.
+- `/design-system` là preview nội bộ. App Layout dùng sidebar 248 px từ 1024 px ở cỡ chữ mặc định, native drawer ở màn hình hẹp và nhãn Planned tĩnh. Dialog xác nhận xóa thuộc nhiệm vụ có thao tác xóa.
 
 [Token CSS](../../../frontend/src/styles/tokens.css) · [Global styles](../../../frontend/src/styles/index.css) · [UI primitives](../../../frontend/src/components/ui/) · [Trang preview](../../../frontend/src/pages/DesignSystemPage.tsx) · [Tài liệu Tailwind theme](https://tailwindcss.com/docs/theme)
 
 ### Font và độ khớp thiết kế
 
-Manrope, Inter và JetBrains Mono đứng đầu các font stack tương ứng. Nếu máy chưa cài các family này, trình duyệt dùng `system-ui` hoặc `ui-monospace` và generic fallback. Preview hiện chưa đóng gói font, gọi CDN hay thêm package. Nếu được duyệt, đề xuất tự phục vụ WOFF2 chính thức kèm thông báo giấy phép, kiểm tra các weight dùng thực tế và dấu tiếng Việt. Giấy phép của ba font đã được đối chiếu là SIL OFL 1.1. [Manrope](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt) · [Inter](https://github.com/rsms/inter/blob/master/LICENSE.txt) · [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt)
+CB-004B đóng gói sáu tệp variable WOFF2 bản đứng cho Latin và Vietnamese. `@font-face` khai báo `unicode-range`, các khoảng weight đang dùng và `font-display: swap`. Các tệp giữ nguyên dữ liệu nhị phân của nhà phân phối và được phục vụ cùng frontend. Trong thời gian tải font, trình duyệt dùng fallback `system-ui` hoặc `ui-monospace`. [Khai báo font](../../../frontend/src/styles/fonts.css) · [Font và thông báo giấy phép](../../../frontend/public/fonts/)
+
+| Font | Phiên bản trong WOFF2 | Khoảng weight khai báo | Tệp từ nhà phân phối |
+| --- | --- | --- | --- |
+| Manrope | 4.505, Google Fonts v23 | 600–700 | [Latin](https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2) · [Vietnamese](https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSuXd.woff2) |
+| Inter | 4.001, git-66647c0bb, Google Fonts v21 | 400–600 | [Latin](https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) · [Vietnamese](https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) |
+| JetBrains Mono | 2.211, Google Fonts v24 | 400–500 | [Latin](https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) · [Vietnamese](https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) |
+
+Cả ba font có giấy phép SIL OFL 1.1. [Manrope OFL](../../../frontend/public/fonts/manrope-OFL.txt) · [Inter OFL](../../../frontend/public/fonts/inter-OFL.txt) · [JetBrains Mono OFL](../../../frontend/public/fonts/jetbrains-mono-OFL.txt)
+
+Favicon SVG giữ nền deep pine, vòm citron và các nút nối của Stitch. `BrandLogo` dùng chung chính tệp SVG đó và wordmark ContextBridge cho Auth, App Shell, Not Found và Design System Preview. [BrandLogo](../../../frontend/src/components/BrandLogo.tsx) · [Favicon](../../../frontend/public/favicon.svg) · [Stitch Overview](stitch_contextbridge_ui_prototype/2._workspace_overview/screen.png)
 
 Design System gốc dẫn đến năm sticker sheet chưa có trong export. CB-004A dùng HTML/PNG hiện có để đối chiếu các mẫu lặp lại, đúng nguồn tham chiếu Project Owner đã chọn.

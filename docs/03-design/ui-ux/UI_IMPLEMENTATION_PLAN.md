@@ -1,30 +1,29 @@
 # Kế hoạch triển khai React UI prototype
 
-CB-003B / T23. Route, cấu trúc thư mục, kiểu dữ liệu và thứ tự phối hợp dưới đây là **đề xuất kỹ thuật**. Project Owner đã phê duyệt Stitch Citrus Bridge, giữ stack hiện tại và ưu tiên mock data trước tích hợp backend. [Danh mục Stitch](UI_SCREEN_INVENTORY.md) · [Citrus Bridge](UI_DESIGN_SYSTEM.md) · [Stack hiện tại](../../00-project/TECH_STACK.md)
+Bản kế hoạch từ CB-003B / T23, cập nhật App Shell và routes thực tế sau CB-004B / T25. Kiểu dữ liệu và các chức năng tiếp theo vẫn là đề xuất kỹ thuật. Project Owner đã phê duyệt Stitch Citrus Bridge, giữ stack hiện tại và ưu tiên mock data trước tích hợp backend. [Danh mục Stitch](UI_SCREEN_INVENTORY.md) · [Citrus Bridge](UI_DESIGN_SYSTEM.md) · [Stack hiện tại](../../00-project/TECH_STACK.md)
 
 ## Baseline
 
-React SPA hiện dùng `BrowserRouter` và `Routes`, với Home kỹ thuật ở `/` và wildcard NotFound. Giữ điểm khởi động, Vite/Tailwind, toolchain và mẫu xử lý route không tồn tại. Từng màn hình được hiện thực bằng React từ layout, token và hành vi đã xác nhận. [main.tsx](../../../frontend/src/main.tsx) · [App.tsx](../../../frontend/src/app/App.tsx)
+React SPA dùng `BrowserRouter`, `Routes` và `Outlet`. `AuthLayout` tách khỏi `AppLayout`, vốn dùng sidebar desktop và native drawer chia sẻ cùng navigation. Header cập nhật breadcrumb theo route. `BrandLogo` dùng chung biểu tượng SVG với favicon. [App](../../../frontend/src/app/App.tsx) · [AuthLayout](../../../frontend/src/components/layout/AuthLayout.tsx) · [AppLayout](../../../frontend/src/components/layout/AppLayout.tsx)
 
-## Route map đề xuất
+## Route map thực tế sau CB-004B
 
 | Route | Layout và điều kiện demo | Màn hình / điều hướng |
 | --- | --- | --- |
-| `/` | Public entry | Mở `/sign-in` nếu chưa chọn phiên demo. Nếu có phiên demo và workspace active, mở Overview. Nếu chưa có workspace, mở `/workspaces`. |
-| `/sign-in` | AuthLayout, public | S01 → Overview hoặc Workspace Management. Link Create account → S09. |
-| `/create-account` | AuthLayout, public | S09 và biến thể valid/error/session expired. Có đường quay về Sign In. |
-| `/workspaces` | AppShell ở phạm vi tài khoản demo | S10. Tạo/sửa/xóa là form hoặc confirm tại trang. Chọn workspace mở Overview. |
-| `/workspaces/:workspaceId` | WorkspaceLayout trong AppShell | Index S02. Có lối vào Knowledge Hub hoặc Studio. |
-| `/workspaces/:workspaceId/knowledge` | WorkspaceLayout | S03, với empty/ingestion S12. Tìm/lọc tại trang. |
-| `/workspaces/:workspaceId/knowledge/new` | WorkspaceLayout | Form S04 ở chế độ tạo, gồm các trạng thái lưu và xử lý. |
-| `/workspaces/:workspaceId/knowledge/:documentId` | WorkspaceLayout | S11, gồm re-index/confirm xóa. Link vào S04 hoặc Studio với nguồn được chọn trước nếu duyệt. |
-| `/workspaces/:workspaceId/knowledge/:documentId/edit` | WorkspaceLayout | Tái sử dụng S04 ở chế độ sửa. |
-| `/workspaces/:workspaceId/studio` | WorkspaceLayout | S05 và S13. Mở Review sau khi fixture sinh gói có dữ liệu hợp lệ. |
-| `/workspaces/:workspaceId/packages/:packageId/review` | WorkspaceLayout | S06 và S14. Back to Build giữ task và ngân sách trong phiên demo. |
+| `/` | Điểm vào public | Chuyển đến `/sign-in`. |
+| `/sign-in` | AuthLayout | Placeholder S01. Có link Create Account và link mở danh sách workspace mẫu. |
+| `/create-account` | AuthLayout | Placeholder S09, có link quay lại Sign In. |
+| `/workspaces` | AppLayout | Workspace Management. Một mục `contextbridge` mở Overview. |
+| `/workspaces/:workspaceId` | AppLayout | Placeholder Overview với workspace mẫu `contextbridge`. |
+| `/workspaces/:workspaceId/knowledge` | AppLayout | Placeholder Knowledge Hub. |
+| `/workspaces/:workspaceId/studio` | AppLayout | Placeholder Context Studio. |
+| `/workspaces/:workspaceId/packages/:packageId` | AppLayout | Placeholder Review cho `demo-package`. Dùng đường dẫn gọn theo CB-004B, bỏ hậu tố `/review` từng đề xuất. |
 | `/design-system` | Preview nội bộ đã triển khai ở CB-004A | Bảng màu, kiểu chữ, primitives và trạng thái UI mẫu. |
-| `*` | NotFound | Link về entry phù hợp. ID workspace/document/package thiếu hoặc sai scope hiển thị thông báo không tìm thấy cùng lối quay lại. |
+| `*` | NotFound | Đường dẫn lạ và workspace/package ID ngoài hai ID đã chốt hiển thị NotFound với lối về entry. |
 
-Dùng nhóm `Route` lồng và `Outlet` theo Declarative Mode. Ngữ cảnh phiên demo chỉ chọn luồng điều hướng và fixture. Kiểm tra quyền thật sẽ thuộc backend. Các trạng thái loading, empty, lỗi, vượt budget và copy thành công hiển thị tại route chính. Nếu cần chọn fixture để demo, dùng một điều khiển demo rõ nhãn. History S07 và Playground/Evaluation S08 chỉ mở khi phạm vi có điều kiện được duyệt. TokenPilot, Integrations và Settings chưa có route nghiệp vụ trong đề xuất này. Cách dùng nhãn Packages, Explore và Settings trong sidebar cần PO chốt.
+Danh sách route workspace và metadata dùng chung cho router, NavLink và breadcrumb. Workspace switcher mở trang quản lý. Hồ sơ sidebar gắn nhãn Người dùng demo. Dưới 1024 px ở cỡ chữ mặc định, nút menu mở native `dialog` bằng `showModal()`. Drawer khóa tương tác và cuộn nền, nhận Escape, trả focus về nút mở và tự đóng khi điều hướng hoặc chuyển sang desktop. [Khai báo route](../../../frontend/src/app/workspaceRoutes.ts) · [Điều hướng workspace](../../../frontend/src/components/layout/WorkspaceNavigation.tsx)
+
+History S07, Playground/Evaluation S08, TokenPilot và Integrations hiện là nhãn Planned trong sidebar. Các route Knowledge create/detail/edit từng đề xuất và các UI state nghiệp vụ sẽ bổ sung khi triển khai màn hình. Kiểm tra ID mẫu chỉ phục vụ điều hướng. Kiểm tra quyền thật thuộc backend.
 
 ## Component architecture và cấu trúc
 
@@ -44,7 +43,7 @@ frontend/src/
 ├── styles/                index.css và tokens.css
 ├── components/
 │   ├── ui/                 Primitive và shared UI đã dùng lặp lại
-│   └── layout/             AuthLayout, AppShell, WorkspaceLayout
+│   └── layout/             AuthLayout, AppLayout, WorkspaceNavigation
 ├── features/               auth, workspaces, knowledge, context
 └── mocks/                  Fixtures và thao tác giả lập dùng chung
 ```
@@ -74,14 +73,15 @@ Chỉ tạo thư mục khi xuất hiện component/file đầu tiên. Giữ comp
 | Thứ tự | Mã | Đầu ra và điều kiện kiểm tra |
 | --- | --- | --- |
 | 1 | CB-004A ↔ T24 | Citrus Bridge tokens, global CSS và primitive thiết yếu. Đối chiếu palette, font, spacing, focus, sizing với nguồn. |
-| 2 | CB-004B ↔ T25 | AuthLayout, AppShell, workspace navigation, router. Kiểm tra root, deep link, refresh và NotFound. |
-| 3 | CB-004C ↔ T26 | Dựng theo thứ tự Sign In → Overview → Knowledge Hub → Context Studio → Review & Export. Ưu tiên luồng xuyên suốt. |
-| 4 | CB-004D ↔ T27 | Chuẩn bị fixture tối thiểu cho luồng T26 ngay sau T25, rồi bổ sung loading/empty/error/success và các trạng thái ngoại lệ. Mở rộng Create Account, quản lý workspace và chi tiết tri thức theo nguồn lực. |
-| 5 | CB-004E ↔ T28 | Kiểm tra UI, điều hướng, responsive, keyboard và luồng demo. Đối chiếu Stitch, ghi bằng chứng, chờ PO nghiệm thu. |
+| 2 | CB-004B ↔ T25 | AuthLayout, AppLayout, workspace navigation, router, font và favicon. |
+| 3 | CB-004D Part 1 ↔ T27 | Nhiệm vụ tiếp theo dự kiến. Chuẩn bị shared mock fixtures tối thiểu cho T26. Part 1 chưa hoàn tất toàn bộ T27. |
+| 4 | CB-004C ↔ T26 | Dựng theo thứ tự Sign In → Overview → Knowledge Hub → Context Studio → Review & Export. Ưu tiên luồng xuyên suốt. |
+| 5 | CB-004D phần còn lại ↔ T27 | Bổ sung loading/empty/error/success và các trạng thái ngoại lệ. |
+| 6 | CB-004E ↔ T28 | Kiểm tra UI, điều hướng, responsive, keyboard và luồng demo. Đối chiếu Stitch, ghi bằng chứng, chờ PO nghiệm thu. |
 
 Kế hoạch quản lý ghi T26 phụ thuộc T25 và T27. Vì vậy, hợp nhất một bộ fixture nhỏ trong T27 trước khi nối luồng T26, rồi hoàn thiện các tình huống ngoại lệ khi màn hình sẵn sàng. T22 là CB-003A. T23 là CB-003B. T07 là CB-002C và cần xác minh tương thích Java/Gradle/Spring trước khi thực hiện. Giữ F09/F10/F16 ngoài đường găng của demo Core.
 
-Mã nhiệm vụ trong báo cáo quản lý khớp yêu cầu CB-003B. Bản báo cáo đã đọc vẫn ghi T22/T23 là Chưa bắt đầu. Repository ghi CB-003A Accepted theo xác nhận mới và CB-003B chờ review sau khi bàn giao. Trạng thái trong báo cáo quản lý nằm ngoài cập nhật repository này.
+Mã nhiệm vụ trong báo cáo quản lý khớp yêu cầu CB-003B. Bản báo cáo đã đối chiếu khi thực hiện CB-003B còn ghi T22/T23 là Chưa bắt đầu. Repository hiện ghi CB-003A, CB-003B và CB-004A là Accepted. Trạng thái trong báo cáo quản lý nằm ngoài cập nhật repository này.
 
 Dự án bắt đầu 14/12/2026, bảo vệ 18/01/2027, giảng viên Nguyễn Quảng An. Quỹ lập kế hoạch khoảng 24 giờ/tuần, điều chỉnh theo thực tế. Đặt ưu tiên cho DocMind AI trước 09/01/2027 và xem lại nguồn lực trước khi thêm màn hình quản lý hoặc mở rộng. [Báo cáo quản lý dự án](https://docs.google.com/spreadsheets/d/1kZdGlWCcDmsLfeUVAw2KZ-Yx_ej2zrwM/edit)
 
@@ -98,7 +98,7 @@ Dự án bắt đầu 14/12/2026, bảo vệ 18/01/2027, giảng viên Nguyễn 
 - **Tri thức.** Processing gồm Pending, Processing, Ready, Failed. Approval gồm Draft, Approved. Lifecycle gồm Active, Superseded, Archived. Approved & current chỉ nhận tài liệu đồng thời Ready, Approved, Active. BR02 yêu cầu Ready cho truy xuất mặc định. BR03 ưu tiên bản duyệt còn hiệu lực. Bộ lọc cụ thể tương thích với hai quy tắc đó. Mẫu S05 còn hiển thị AGENTS.md với nhãn Ready trong danh sách được chọn. Fixture triển khai cần ghi đủ ba trạng thái và áp dụng quy tắc mới.
 - **Ngân sách.** Dùng số nguyên, mặc định 2.000. Mốc tối thiểu **đề xuất** cho prototype là 100 token. Chưa đặt tối đa và chưa chọn tokenizer. S05 và S13 minh họa ngưỡng khác nhau. BR04 chỉ yêu cầu số dương và cách đếm có nhãn rõ, nên đề xuất 100 là một ràng buộc prototype bổ sung. BR06 yêu cầu tính lại khi sửa hoặc đổi nguồn. Giữ ràng buộc bắt buộc, báo thiếu ngân sách và cho phép điều chỉnh. Khóa copy/export khi vượt ngân sách hoặc cần tính lại.
 - **Đầu ra.** Markdown và Copy to Clipboard là ưu tiên MVP. Use case export và F08 trong đặc tả cho phép sao chép hoặc xuất theo định dạng hỗ trợ, chưa cố định định dạng. `.txt` xuất hiện trong Stitch và chưa được chốt là bộ bàn giao MVP. BR07 yêu cầu tách nội dung tự sửa khỏi trích dẫn có nguồn.
-- **Kiến trúc và UI.** Workspace-scoped routing và tổ chức feature-oriented theo nhu cầu đã được xác nhận. Chi tiết từng URL vẫn là đề xuất. Sidebar desktop rộng 248 px, viewport hẹp dùng drawer, thao tác xóa dùng confirmation dialog chung. Mục Planned phải thể hiện đúng trạng thái. Dùng HTML/PNG khi thiếu sticker sheet. Triển khai App Shell và routing nghiệp vụ thuộc CB-004B trở đi.
+- **Kiến trúc và UI.** Workspace-scoped routing và tổ chức feature-oriented theo nhu cầu đã được xác nhận. CB-004B triển khai các URL nền tảng trong route map ở trên. Sidebar desktop rộng 248 px, viewport hẹp dùng drawer, thao tác xóa dùng confirmation dialog chung khi có nghiệp vụ tương ứng. Mục Planned phải thể hiện đúng trạng thái. Dùng HTML/PNG khi thiếu sticker sheet.
 
 Preview CB-004A minh họa các nhãn của ba trục tri thức. Logic truy xuất, đếm token và export sẽ được thực hiện theo nhiệm vụ nghiệp vụ tương ứng.
 
@@ -107,6 +107,6 @@ Preview CB-004A minh họa các nhãn của ba trục tri thức. Logic truy xu�
 1. **Kỹ thuật token.** Chốt tokenizer, giới hạn tối đa và định dạng cụ thể sau khi có kịch bản tích hợp. Giá trị tối thiểu 100 hiện là đề xuất prototype.
 2. **Auth và quyền.** Xác nhận chính sách mật khẩu và Remember this device, session expired, lối vào mặc định và điều kiện workspace trống. Mẫu Stitch chỉ mô tả trình diễn.
 3. **Điều hướng và quản trị.** Chốt cách hiển thị Packages/History, Explore/Settings, preselect nguồn, phạm vi xóa, reference/version và re-index.
-4. **Thiết kế.** Chốt tệp font/icon phân phối cùng frontend và ngôn ngữ UI chính thức.
+4. **Thiết kế.** Xác nhận ngôn ngữ UI chính thức và nội dung của các màn hình Core trước khi hoàn thiện prototype.
 
 Nguồn nghiệp vụ đối chiếu. [Tài liệu đặc tả](https://docs.google.com/document/d/1FEIWSJ73qibD5mHfayHFY03sQ5g5utNDapk6fkY2Pto/edit) · [Báo cáo quản lý dự án](https://docs.google.com/spreadsheets/d/1kZdGlWCcDmsLfeUVAw2KZ-Yx_ej2zrwM/edit) · [Dự án Stitch](https://stitch.google.com/projects/10047721118878081103) · [Bản export trong repository](stitch_contextbridge_ui_prototype/)
