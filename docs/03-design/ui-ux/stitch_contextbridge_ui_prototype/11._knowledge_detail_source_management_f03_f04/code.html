@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Detail &amp; Source Management (F03–F04) — ContextBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F464',
+        'on-primary': '#163E34',
+        'primary-container': '#ECF9C7',
+        'on-primary-container': '#163E34',
+        'secondary': '#163E34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5ECE8',
+        'on-secondary-container': '#163E34',
+        'tertiary': '#FF795E',
+        'on-tertiary': '#172924',
+        'tertiary-container': '#FFE8E3',
+        'on-tertiary-container': '#9D332B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E8',
+        'on-success-container': '#163E34',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#9D332B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE8E3',
+        'on-error-container': '#9D332B',
+        'background': '#F8F7F2',
+        'on-background': '#172924',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F5EF',
+        'surface-container': '#F1F3EC',
+        'surface-container-high': '#E6EAE0',
+        'on-surface': '#172924',
+        'on-surface-variant': '#55655B',
+        'outline': '#69786F',
+        'outline-variant': '#E1E5DC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[248px] shrink-0 bg-surface-container border-r border-outline-variant min-h-[1024px] flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="flex items-center gap-gutter-sm">
+            <svg viewBox="0 0 36 36" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="12" fill="#163E34"></rect>
+              <path d="M9 21C9 14.9249 13.4772 10 18 10C22.5228 10 27 14.9249 27 21" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M12 24.5C14.5 21.5 21.5 21.5 24 24.5" stroke="#DDF3E8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="9.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="26.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="18" cy="10.5" r="2.2" fill="#FFFFFF"></circle>
+            </svg>
+            <span class="font-headline text-title-lg font-bold text-on-surface">ContextBridge</span>
+          </a>
+        </div>
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant hover:border-secondary">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary border border-secondary shrink-0"></span>
+            <span class="font-label text-label-lg text-on-surface font-medium truncate">ContextBridge</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">unfold_more</span>
+        </a>
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span>Overview</span></a>
+          <a href="../03-knowledge-hub/KnowledgeHub.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Knowledge Hub</span></a>
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span><span>Context Studio</span></a>
+          <a href="../07-package-history/PackageHistory.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-lg"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>Packages</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-xs">v0.2</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high flex items-center gap-gutter-sm font-label text-label-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold inline-flex items-center justify-center">AM</span><span class="font-label text-label-sm text-on-surface">Alex Morgan</span></div>
+          <a href="../01-authentication/Authentication.html" aria-label="Sign out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-[64px] px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../03-knowledge-hub/KnowledgeHub.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">← Knowledge Hub</a>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-mono text-mono-md text-on-surface font-semibold">TECH_STACK.md</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center gap-gutter-xs font-label text-label-sm">Use in Context Studio</a>
+          <button id="reindex-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary inline-flex items-center gap-gutter-xs font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span id="reindex-label">Re-index</span>
+          </button>
+          <a href="../04-add-edit-knowledge/AddEditKnowledge.html" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container inline-flex items-center gap-gutter-xs font-label text-label-lg font-semibold">Edit document</a>
+        </div>
+      </header>
+
+      <main class="px-gutter-xl py-gutter-lg max-w-[1160px] w-full flex flex-col gap-gutter-lg">
+        <!-- Metadata Header Card -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-display text-display-md text-on-surface">TECH_STACK.md</h1>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm font-semibold">Approved • Active</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Source: docs/00-project/TECH_STACK.md • Format: Markdown (.md / .txt only)</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <div class="text-right">
+                <span class="font-label text-label-xs text-on-surface-variant block">Version</span>
+                <span class="font-mono text-mono-md text-on-surface font-semibold">v2.1</span>
+              </div>
+              <div class="text-right">
+                <span class="font-label text-label-xs text-on-surface-variant block">Est. Tokens</span>
+                <span class="font-mono text-mono-md text-on-surface font-semibold tabular-nums">420 tok</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div class="p-gutter-md rounded-md bg-success-container flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-success-container font-semibold">Approved Stack</span>
+              <span class="font-body text-body-sm text-on-success-container">Java 21 (LTS), Spring Boot (version TBD), Gradle Kotlin DSL + Gradle Wrapper, Modular Monolith.</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-warning-container flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-warning-container font-semibold">Proposed / Pending Technical Validation</span>
+              <span class="font-body text-body-sm text-on-warning-container">PostgreSQL / pgvector and Flyway migrations are proposed and not yet approved.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Indexed Chunks -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Indexed Chunks (3)</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-secondary font-semibold">src_tech_01 • # Approved Backend Stack</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">180 tok</span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">Language: Java 21 (LTS). Framework: Spring Boot (version to be verified). Build: Gradle Kotlin DSL + Gradle Wrapper. Architecture: Modular monolith.</p>
+            </article>
+            <article class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-secondary font-semibold">src_tech_02 • # Proposed / Pending Validation</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">130 tok</span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">PostgreSQL/pgvector and Flyway are proposed candidates pending technical validation; do not treat as approved.</p>
+            </article>
+            <article class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-secondary font-semibold">src_tech_03 • # Excluded Legacy</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">110 tok</span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface-variant">Maven is superseded and excluded (see archive/OLD_BACKEND_NOTES.md).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Delete Confirmation -->
+        <section class="p-gutter-lg rounded-lg bg-error-container border border-error flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-error-container font-semibold">Delete document &amp; index</span>
+            <span class="font-body text-body-sm text-on-error-container">Removing TECH_STACK.md deletes the document, its 3 associated chunks, and its retrieval index entries.</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Cancel</button>
+            <button id="del-doc-btn" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm font-semibold">Delete document</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('reindex-btn').addEventListener('click', () => {
+      const lbl = document.getElementById('reindex-label');
+      lbl.textContent = 'Re-indexed (simulated)';
+      setTimeout(() => { lbl.textContent = 'Re-index'; }, 1800);
+    });
+    document.getElementById('del-doc-btn').addEventListener('click', () => {
+      document.getElementById('del-doc-btn').textContent = 'Simulated — kept in demo';
+    });
+  </script>
+
+
+</body></html>

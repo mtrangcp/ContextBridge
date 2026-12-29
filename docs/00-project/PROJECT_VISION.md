@@ -1,6 +1,6 @@
 # Tầm nhìn dự án
 
-ContextBridge hướng tới việc giúp developer quản lý tri thức dự án và cung cấp ngữ cảnh phù hợp cho từng nhiệm vụ khi làm việc với ChatGPT, Claude, Codex và các AI Coding Agent.
+ContextBridge là nền tảng AI Context Engineering, ban đầu tập trung vào AI-Driven Software Development. Sản phẩm giúp developer quản lý tri thức dự án và cung cấp ngữ cảnh phù hợp cho từng nhiệm vụ khi làm việc với ChatGPT, Claude, Codex và các AI Coding Agent.
 
 **Triết lý sản phẩm:** Right Context — Right Task — Right Time — Right Budget.
 
@@ -19,14 +19,10 @@ Các giả thuyết dưới đây cần được kiểm chứng qua nghiên cứ
 
 Software Developer, sinh viên ngành Công nghệ thông tin và freelancer sử dụng AI để phát triển phần mềm. Team, AI Engineer và doanh nghiệp là các nhóm có thể xem xét ở giai đoạn mở rộng.
 
-## Luồng nghiệp vụ đề xuất
+## Vòng đời ngữ cảnh và hành trình Core
 
-1. Người dùng tạo Project Workspace.
-2. Người dùng thêm tài liệu, quy ước và tri thức dự án.
-3. Hệ thống xử lý, chia đoạn và lập chỉ mục tài liệu.
-4. Người dùng nhập nhiệm vụ cần thực hiện.
-5. Hệ thống truy xuất và xếp hạng thông tin liên quan.
-6. Hệ thống xây dựng Context Package theo token budget.
-7. Người dùng kiểm tra, chỉnh sửa và xuất Context Package.
-8. Người dùng sử dụng Context Package với AI Tool.
-9. Người dùng đánh giá kết quả và cập nhật tri thức dự án.
+**Collect → Organize → Retrieve → Engineer → Deliver → Evaluate.**
+
+**Authentication → Project Workspace → Knowledge Hub → Context Studio → Context Package Review → Export.**
+
+Người dùng đăng nhập, chọn workspace và quản lý tri thức. Hệ thống xử lý tài liệu để có thể truy xuất và xếp hạng nguồn theo nhiệm vụ. Người dùng đặt ngân sách token, tạo gói, kiểm tra nguồn, chỉnh sửa và xuất Context Package sang công cụ AI. Kết quả sử dụng có thể cung cấp phản hồi để cập nhật tri thức hoặc cách truy xuất. Evaluate thuộc vòng đời sản phẩm. Tính năng đánh giá trong ứng dụng nằm trong phạm vi mở rộng có điều kiện. [PROJECT_SCOPE.md](PROJECT_SCOPE.md)

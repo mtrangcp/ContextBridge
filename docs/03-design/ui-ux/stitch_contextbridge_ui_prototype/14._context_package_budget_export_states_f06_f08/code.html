@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context Package — Budget &amp; Export States (F06–F08) — ContextBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F464',
+        'on-primary': '#163E34',
+        'primary-container': '#ECF9C7',
+        'on-primary-container': '#163E34',
+        'secondary': '#163E34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5ECE8',
+        'on-secondary-container': '#163E34',
+        'tertiary': '#FF795E',
+        'on-tertiary': '#172924',
+        'tertiary-container': '#FFE8E3',
+        'on-tertiary-container': '#9D332B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E8',
+        'on-success-container': '#163E34',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#9D332B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE8E3',
+        'on-error-container': '#9D332B',
+        'background': '#F8F7F2',
+        'on-background': '#172924',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F5EF',
+        'surface-container': '#F1F3EC',
+        'surface-container-high': '#E6EAE0',
+        'on-surface': '#172924',
+        'on-surface-variant': '#55655B',
+        'outline': '#69786F',
+        'outline-variant': '#E1E5DC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[248px] shrink-0 bg-surface-container border-r border-outline-variant min-h-[1024px] flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="flex items-center gap-gutter-sm">
+            <svg viewBox="0 0 36 36" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="12" fill="#163E34"></rect>
+              <path d="M9 21C9 14.9249 13.4772 10 18 10C22.5228 10 27 14.9249 27 21" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M12 24.5C14.5 21.5 21.5 21.5 24 24.5" stroke="#DDF3E8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="9.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="26.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="18" cy="10.5" r="2.2" fill="#FFFFFF"></circle>
+            </svg>
+            <span class="font-headline text-title-lg font-bold text-on-surface">ContextBridge</span>
+          </a>
+        </div>
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant hover:border-secondary">
+          <div class="flex items-center gap-gutter-sm min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-primary border border-secondary shrink-0"></span><span class="font-label text-label-lg text-on-surface font-medium truncate">ContextBridge</span></div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">unfold_more</span>
+        </a>
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span>Overview</span></a>
+          <a href="../03-knowledge-hub/KnowledgeHub.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Knowledge Hub</span></a>
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span><span>Context Studio</span></a>
+          <a href="../07-package-history/PackageHistory.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high flex items-center justify-between font-label text-label-lg"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>Packages</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-xs">v0.2</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high flex items-center gap-gutter-sm font-label text-label-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold inline-flex items-center justify-center">AM</span><span class="font-label text-label-sm text-on-surface">Alex Morgan</span></div>
+          <a href="../01-authentication/Authentication.html" aria-label="Sign out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-[64px] px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../06-context-package-review/ContextPackageReview.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">← Review &amp; Export</a>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-label text-label-lg text-on-surface font-semibold">Budget &amp; Export States</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm inline-flex items-center">Back to Build</a>
+          <button id="state-toggle-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">Switch to Under-Budget Valid</button>
+        </div>
+      </header>
+
+      <main class="px-gutter-xl py-gutter-lg max-w-[1160px] w-full flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-md text-on-surface">Budget &amp; Export Verification</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Compare over-budget protection against valid under-budget export with clear attribution between quoted sources and user notes.</p>
+        </div>
+
+        <!-- Over-Budget State (Default Visible) -->
+        <section id="over-budget-panel" class="flex flex-col gap-gutter-md">
+          <div role="alert" class="p-gutter-lg rounded-lg bg-error-container border border-error flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-error text-[22px]" aria-hidden="true">error</span>
+                <span class="font-headline text-title-lg text-on-error-container font-semibold">Over budget: 2,320 / 2,000 tokens (illustrative)</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-error text-on-error font-label text-label-xs font-semibold">Copy &amp; Export disabled</span>
+            </div>
+            <p class="font-body text-body-md text-on-error-container">
+              Mandatory constraint from <span class="font-mono">AGENTS.md</span> would be excluded at 2,000 tokens. Remove optional chunks (such as <span class="font-mono">PROJECT_SCOPE.md</span>) or raise the budget in Build and recalculate. Sources are preserved.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button disabled type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary opacity-40 pointer-events-none font-label text-label-lg font-semibold">Copy Markdown (disabled)</button>
+              <button disabled type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface opacity-40 pointer-events-none font-label text-label-lg">Export .md / .txt (disabled)</button>
+              <button id="sim-recalc" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface-container-lowest border border-error text-error font-label text-label-lg font-semibold">Remove optional chunk &amp; recalculate</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Under-Budget Valid State -->
+        <section id="under-budget-panel" hidden class="flex flex-col gap-gutter-md">
+          <div class="p-gutter-lg rounded-lg bg-success-container border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">check_circle</span>
+                <span class="font-headline text-title-lg text-on-success-container font-semibold">Under budget: 1,420 / 2,000 tokens (illustrative)</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-xs font-semibold">Ready to export</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button id="valid-copy-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg font-semibold">Copy Markdown</button>
+              <select aria-label="Export format" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface">
+                <option>Export as .md</option>
+                <option>Export as .txt</option>
+              </select>
+              <span id="export-feedback" hidden class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-success font-label text-label-sm font-semibold">Copied Markdown package to clipboard!</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clear Distinction: Quoted Sources vs User-Edited Notes -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-on-surface">Quoted Source Constraints</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-xs">Verified source</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low p-gutter-md rounded border border-outline-variant">
+              [docs/00-project/TECH_STACK.md] Java 21, Spring Boot (version TBD), Gradle Kotlin DSL + Gradle Wrapper, modular monolith. PostgreSQL/pgvector and Flyway pending validation.
+            </p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-on-surface">User-Edited Notes</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs">Author note (unverified)</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant bg-surface-container-low p-gutter-md rounded border border-outline-variant">
+              Note added by Alex Morgan: Focus initial Gradle module setup on the knowledge-ingestion package first.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const overP = document.getElementById('over-budget-panel');
+    const underP = document.getElementById('under-budget-panel');
+    const toggleBtn = document.getElementById('state-toggle-btn');
+
+    function showValid() {
+      overP.hidden = true;
+      underP.hidden = false;
+      toggleBtn.textContent = 'Switch to Over-Budget Blocked';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const showingOver = !overP.hidden;
+      overP.hidden = showingOver;
+      underP.hidden = !showingOver;
+      toggleBtn.textContent = showingOver ? 'Switch to Over-Budget Blocked' : 'Switch to Under-Budget Valid';
+    });
+
+    document.getElementById('sim-recalc').addEventListener('click', showValid);
+    document.getElementById('valid-copy-btn').addEventListener('click', () => {
+      document.getElementById('export-feedback').hidden = false;
+    });
+  </script>
+
+
+</body></html>

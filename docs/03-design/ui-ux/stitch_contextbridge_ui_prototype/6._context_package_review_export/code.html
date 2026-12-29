@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context Package — Review &amp; Export — ContextBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F464',
+        'on-primary': '#163E34',
+        'primary-container': '#ECF9C7',
+        'on-primary-container': '#163E34',
+        'secondary': '#163E34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5ECE8',
+        'on-secondary-container': '#163E34',
+        'tertiary': '#FF795E',
+        'on-tertiary': '#172924',
+        'tertiary-container': '#FFE8E3',
+        'on-tertiary-container': '#9D332B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E8',
+        'on-success-container': '#163E34',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#9D332B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE8E3',
+        'on-error-container': '#9D332B',
+        'background': '#F8F7F2',
+        'on-background': '#172924',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F5EF',
+        'surface-container': '#F1F3EC',
+        'surface-container-high': '#E6EAE0',
+        'on-surface': '#172924',
+        'on-surface-variant': '#55655B',
+        'outline': '#69786F',
+        'outline-variant': '#E1E5DC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed 248px Warm Sidebar -->
+    <aside class="w-[248px] shrink-0 bg-surface-container border-r border-outline-variant min-h-[1024px] flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="flex items-center gap-gutter-sm">
+            <svg viewBox="0 0 36 36" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="12" fill="#163E34"></rect>
+              <path d="M9 21C9 14.9249 13.4772 10 18 10C22.5228 10 27 14.9249 27 21" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M12 24.5C14.5 21.5 21.5 21.5 24 24.5" stroke="#DDF3E8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="9.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="26.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="18" cy="10.5" r="2.2" fill="#FFFFFF"></circle>
+            </svg>
+            <span class="font-headline text-title-lg font-bold text-on-surface" data-design-text-token="title-lg">ContextBridge</span>
+          </a>
+        </div>
+
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant hover:border-secondary">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary border border-secondary shrink-0"></span>
+            <span class="font-label text-label-lg text-on-surface font-medium truncate" data-design-text-token="label-lg">ContextBridge</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">unfold_more</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../03-knowledge-hub/KnowledgeHub.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Knowledge Hub</span>
+          </a>
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Context Studio</span>
+          </a>
+          <a href="../07-package-history/PackageHistory.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Packages</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-xs text-on-surface-variant" data-design-text-token="label-xs">v0.2</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <span class="px-gutter-md py-gutter-xs font-label text-label-xs uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-xs">Explore</span>
+          <a href="../08-ai-playground-evaluation/AiPlaygroundEvaluation.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+              <span data-design-text-token="label-sm">AI Playground</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </a>
+          <a href="../08-ai-playground-evaluation/AiPlaygroundEvaluation.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-sm">Evaluation</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </a>
+          <div class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+              <span data-design-text-token="label-sm">TokenPilot</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </div>
+          <div class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-sm">Integrations</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm">Settings</span>
+        </a>
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold inline-flex items-center justify-center">AM</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Alex Morgan</span>
+              <span class="font-body text-label-xs text-on-surface-variant" data-design-text-token="label-xs">Owner</span>
+            </div>
+          </div>
+          <a href="../01-authentication/Authentication.html" aria-label="Sign out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workbench -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-[64px] px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">← Back to Build</a>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-label text-label-lg text-on-surface font-semibold" data-design-text-token="label-lg">Review &amp; Export</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../14-context-package-states/ContextPackageStates.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface inline-flex items-center gap-gutter-xs font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-sm">Over-budget &amp; export states</span>
+          </a>
+          <button id="export-md-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center gap-gutter-xs font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export .md / .txt</span>
+          </button>
+          <button id="copy-pkg-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container inline-flex items-center gap-gutter-sm font-label text-label-lg font-semibold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span id="copy-label" data-design-text-token="label-lg">Copy Markdown</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="px-gutter-xl py-gutter-lg max-w-[1160px] w-full flex flex-col gap-gutter-lg">
+        <!-- Prominent Budget Status Banner -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm font-semibold" data-design-text-token="label-sm">Within budget</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Token allocation</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-xs" data-design-text-token="label-xs">Illustrative</span>
+            </div>
+            <span id="pkg-tokens" class="font-mono text-mono-md text-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">1,420 / 2,000 tok</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+            <div id="pkg-bar" class="h-full rounded-full bg-primary" style="width: 71%;"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Edits recalculate token count automatically. User notes stay distinct from quoted sources.</span>
+            <button id="recalc-btn" type="button" class="font-label text-label-sm text-secondary font-semibold hover:underline">Recalculate</button>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Editable Structured Markdown -->
+          <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Structured Context Package</h1>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Markdown • Editable</span>
+            </div>
+            <textarea id="pkg-editor" rows="16" class="w-full p-gutter-md rounded-md border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface leading-relaxed focus:border-secondary focus:ring-2 focus:ring-primary"># Task
+Initialize the Spring Boot backend using the approved technical decisions.
+
+# Approved Constraints
+- Language: Java 21 (LTS)
+- Framework: Spring Boot (exact version still to be verified)
+- Build: Gradle Kotlin DSL + Gradle Wrapper (no Maven)
+- Architecture: Modular monolith
+
+# Relevant Context
+- Proposed persistence/vectors (PostgreSQL/pgvector) and Flyway migrations are pending technical validation and not yet approved.
+- Preserve strict module boundaries defined in ADR-014.
+
+# Source References
+- docs/00-project/TECH_STACK.md (v2.1, Approved)
+- docs/adr/DECISION_LOG.md (v1.8, Approved)
+- AGENTS.md (v1.4, Ready)</textarea>
+          </section>
+
+          <!-- Source Cards & Metadata -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Included sources (3)</h2>
+              <div class="flex flex-col gap-gutter-sm">
+                <a href="../11-knowledge-detail/KnowledgeDetail.html" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-on-surface font-medium" data-design-text-token="mono-sm">TECH_STACK.md</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">420 tok</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">docs/00-project/TECH_STACK.md • v2.1</span>
+                </a>
+                <a href="../11-knowledge-detail/KnowledgeDetail.html" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-on-surface font-medium" data-design-text-token="mono-sm">DECISION_LOG.md</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">580 tok</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">docs/adr/DECISION_LOG.md • v1.8</span>
+                </a>
+                <a href="../11-knowledge-detail/KnowledgeDetail.html" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-on-surface font-medium" data-design-text-token="mono-sm">AGENTS.md</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">420 tok</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AGENTS.md • v1.4</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const editor = document.getElementById('pkg-editor');
+    const tokEl = document.getElementById('pkg-tokens');
+    const barEl = document.getElementById('pkg-bar');
+    const copyBtn = document.getElementById('copy-pkg-btn');
+    const copyLabel = document.getElementById('copy-label');
+
+    function recalc() {
+      const approx = Math.max(120, Math.round(editor.value.length * 1.95));
+      const pct = Math.min(100, Math.round((approx / 2000) * 100));
+      tokEl.textContent = `${approx.toLocaleString()} / 2,000 tok`;
+      barEl.style.width = `${pct}%`;
+    }
+
+    editor.addEventListener('input', recalc);
+    document.getElementById('recalc-btn').addEventListener('click', recalc);
+    copyBtn.addEventListener('click', () => {
+      copyLabel.textContent = 'Copied to clipboard';
+      setTimeout(() => { copyLabel.textContent = 'Copy Markdown'; }, 1800);
+    });
+  </script>
+
+
+</body></html>

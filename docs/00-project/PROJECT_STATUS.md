@@ -3,10 +3,14 @@
 - **Giai đoạn hiện tại:** Phase 00 — Project Foundation.
 - **CB-001 — Project Context Initialization:** Accepted. Project Owner đã chấp nhận nội dung và các điều chỉnh cuối đã được kiểm chứng trong CB-001-R1.
 - **CB-002A:** Accepted. Project Owner đã nghiệm thu bước khảo sát và lập kế hoạch Technical Foundation.
-- **CB-002B — Frontend Foundation:** Đã triển khai SPA nền tảng và đang chờ Project Owner review.
-- **CB-002C:** Chờ Project Owner giao. Cần xác minh tương thích phiên bản Gradle trước khi thực hiện.
+- **CB-002B — Frontend Foundation:** Accepted.
+- **CB-003A / T22 — Current Codebase Audit:** Accepted.
+- **CB-003B / T23 — UI/UX Design Analysis:** Completed — Pending Project Owner Review. Đã kiểm tra 14 màn hình và chuẩn bị kế hoạch React prototype. [Danh mục màn hình](../03-design/ui-ux/UI_SCREEN_INVENTORY.md) · [Kế hoạch triển khai](../03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md)
+- **CB-002C / T07 — Backend Foundation:** Chưa bắt đầu. Cần xác minh tương thích phiên bản Gradle trước khi thực hiện.
 - **Triển khai sản phẩm:** Chưa bắt đầu phát triển chức năng nghiệp vụ.
 - **Nghiên cứu người dùng:** Các vấn đề sản phẩm đang ở mức giả thuyết, chưa được xác nhận đầy đủ.
 - **Quyền quyết định:** Project Owner phê duyệt các quyết định về nghiệp vụ, kiến trúc, công nghệ và phạm vi.
 
-UI/UX Design và Project Proposal vẫn là các sản phẩm bàn giao ưu tiên để nộp giảng viên.
+Project Owner đã chọn bộ thiết kế Stitch Citrus Bridge làm nguồn tham chiếu UI/UX. Giai đoạn triển khai prototype bắt đầu khi Project Owner giao CB-004A.
+
+Dự án bắt đầu ngày 14/12/2026, dự kiến bảo vệ ngày 18/01/2027 với giảng viên Nguyễn Quảng An. Quỹ lập kế hoạch khoảng 24 giờ/tuần, điều chỉnh theo nguồn lực. Project Owner ưu tiên DocMind AI trước 09/01/2027. [Báo cáo quản lý dự án](https://docs.google.com/spreadsheets/d/1kZdGlWCcDmsLfeUVAw2KZ-Yx_ej2zrwM/edit)

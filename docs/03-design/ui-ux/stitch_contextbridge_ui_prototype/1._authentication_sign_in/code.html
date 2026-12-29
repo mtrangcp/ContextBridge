@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ContextBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F464',
+        'on-primary': '#163E34',
+        'primary-container': '#ECF9C7',
+        'on-primary-container': '#163E34',
+        'secondary': '#163E34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5ECE8',
+        'on-secondary-container': '#163E34',
+        'tertiary': '#FF795E',
+        'on-tertiary': '#172924',
+        'tertiary-container': '#FFE8E3',
+        'on-tertiary-container': '#9D332B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E8',
+        'on-success-container': '#163E34',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#9D332B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE8E3',
+        'on-error-container': '#9D332B',
+        'background': '#F8F7F2',
+        'on-background': '#172924',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F5EF',
+        'surface-container': '#F1F3EC',
+        'surface-container-high': '#E6EAE0',
+        'on-surface': '#172924',
+        'on-surface-variant': '#55655B',
+        'outline': '#69786F',
+        'outline-variant': '#E1E5DC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Form Column -->
+    <main class="lg:col-span-6 flex flex-col justify-between px-gutter-xl py-gutter-xl bg-surface">
+      <header class="flex items-center justify-between max-w-md w-full mx-auto">
+        <a href="../02-workspace-overview/WorkspaceOverview.html" class="flex items-center gap-gutter-sm">
+          <svg viewBox="0 0 36 36" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+            <rect width="36" height="36" rx="12" fill="#163E34"></rect>
+            <path d="M9 21C9 14.9249 13.4772 10 18 10C22.5228 10 27 14.9249 27 21" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M12 24.5C14.5 21.5 21.5 21.5 24 24.5" stroke="#DDF3E8" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="9.5" cy="22" r="3" fill="#C7F464"></circle>
+            <circle cx="26.5" cy="22" r="3" fill="#C7F464"></circle>
+            <circle cx="18" cy="10.5" r="2.2" fill="#FFFFFF"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-on-surface font-bold" data-design-text-token="title-lg">ContextBridge</span>
+        </a>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Workbench v0.1</span>
+      </header>
+
+      <section class="max-w-md w-full mx-auto my-gutter-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h1 id="auth-heading" class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">Welcome back</h1>
+            <button id="toggle-error-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-xs">
+              <span data-design-text-token="label-xs">Preview error</span>
+            </button>
+          </div>
+          <p id="auth-subtitle" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Sign in to curate project knowledge and build token-budgeted context packages.
+          </p>
+        </div>
+
+        <!-- Mode Toggle Pills -->
+        <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <button id="tab-signin" type="button" class="min-h-10 rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+          <button id="tab-register" type="button" class="min-h-10 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create account</span>
+          </button>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="auth-error" hidden role="alert" class="p-gutter-md rounded-md bg-error-container border border-error flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-error-container font-semibold" data-design-text-token="label-lg">Invalid credentials</span>
+            <span class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Email or password did not match our sample workspace account.</span>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <div id="name-field" hidden>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full name</span>
+              <input type="text" value="Alex Morgan" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Work email</span>
+            <input type="email" value="alex.morgan@contextbridge.dev" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Demo credentials prefilled</span>
+            </div>
+            <div class="relative">
+              <input id="password-input" type="password" value="citrus-bridge-2026" class="w-full min-h-[44px] px-gutter-md py-gutter-sm pr-12 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-primary">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+                <span id="password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remember this device</span>
+            </label>
+            <a href="../09-create-account-validation/CreateAccountValidation.html" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Full validation view →</a>
+          </div>
+
+          <a href="../02-workspace-overview/WorkspaceOverview.html" id="primary-auth-cta" class="min-h-[48px] w-full px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg font-semibold inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+            <span id="cta-label" data-design-text-token="label-lg">Sign in to workspace</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">New to ContextBridge?</span>
+          <a href="../09-create-account-validation/CreateAccountValidation.html" class="font-label text-label-lg text-secondary font-semibold hover:underline" data-design-text-token="label-lg">Create account</a>
+        </div>
+      </section>
+
+      <footer class="max-w-md w-full mx-auto flex items-center justify-between text-on-surface-variant">
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">Prototype • Sample data only</span>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">F01 Auth</span>
+      </footer>
+    </main>
+
+    <!-- Right Deep Pine Visual Graphic Panel -->
+    <aside class="lg:col-span-6 bg-secondary text-on-secondary p-gutter-xl flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm font-semibold" data-design-text-token="label-sm">Right context. Right budget.</span>
+        <span class="font-mono text-mono-sm text-success-container" data-design-text-token="mono-sm">cl100k_base • deterministic</span>
+      </div>
+
+      <!-- Floating Citron Source Cards & Bridge Motif -->
+      <div class="my-gutter-xl flex flex-col gap-gutter-lg max-w-lg mx-auto w-full">
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-lowest text-on-surface rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm font-medium text-secondary" data-design-text-token="mono-sm">TECH_STACK.md</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-xs" data-design-text-token="label-xs">Approved</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Java 21, Spring Boot (TBD), Gradle Kotlin DSL</p>
+          </div>
+          <div class="bg-primary text-on-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm font-semibold" data-design-text-token="mono-sm">DECISION_LOG.md</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">380 tok</span>
+            </div>
+            <p class="font-body text-body-sm" data-design-text-token="body-sm">ADR-014 modular monolith boundaries</p>
+          </div>
+        </div>
+
+        <!-- Bridge Convergence SVG -->
+        <div class="flex justify-center py-gutter-sm">
+          <svg viewBox="0 0 360 72" fill="none" class="w-full max-w-sm h-16" aria-hidden="true">
+            <path d="M54 8 C54 44, 180 28, 180 62" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M306 8 C306 44, 180 28, 180 62" stroke="#DDF3E8" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="54" cy="8" r="5" fill="#C7F464"></circle>
+            <circle cx="306" cy="8" r="5" fill="#DDF3E8"></circle>
+            <circle cx="180" cy="62" r="7" fill="#C7F464"></circle>
+          </svg>
+        </div>
+
+        <!-- Converged Output Package Card -->
+        <div class="bg-surface text-on-surface rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">inventory_2</span>
+              <span class="font-headline text-title-md font-semibold" data-design-text-token="title-md">Portable Context Package</span>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm font-semibold tabular-nums" data-design-text-token="mono-sm">1,420 / 2,000 tok</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Traceable Markdown bundle with approved constraints, ranked excerpts, and explicit source references.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-md text-on-secondary text-balance" data-design-text-token="headline-md">
+          Bridge fragmented repo docs into one verified prompt package.
+        </h2>
+        <p class="font-body text-body-md text-success-container" data-design-text-token="body-md">
+          Collect → Organize → Retrieve → Engineer → Deliver → Evaluate
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tabSignin = document.getElementById('tab-signin');
+    const tabRegister = document.getElementById('tab-register');
+    const nameField = document.getElementById('name-field');
+    const heading = document.getElementById('auth-heading');
+    const ctaLabel = document.getElementById('cta-label');
+    const toggleErr = document.getElementById('toggle-error-btn');
+    const authErr = document.getElementById('auth-error');
+    const pwInput = document.getElementById('password-input');
+    const pwToggle = document.getElementById('toggle-password');
+    const pwIcon = document.getElementById('password-icon');
+
+    tabSignin.addEventListener('click', () => {
+      nameField.hidden = true;
+      heading.textContent = 'Welcome back';
+      ctaLabel.textContent = 'Sign in to workspace';
+      tabSignin.classList.add('bg-secondary', 'text-on-secondary');
+      tabSignin.classList.remove('text-on-surface-variant');
+      tabRegister.classList.remove('bg-secondary', 'text-on-secondary');
+      tabRegister.classList.add('text-on-surface-variant');
+    });
+
+    tabRegister.addEventListener('click', () => {
+      nameField.hidden = false;
+      heading.textContent = 'Create account';
+      ctaLabel.textContent = 'Create workspace account';
+      tabRegister.classList.add('bg-secondary', 'text-on-secondary');
+      tabRegister.classList.remove('text-on-surface-variant');
+      tabSignin.classList.remove('bg-secondary', 'text-on-secondary');
+      tabSignin.classList.add('text-on-surface-variant');
+    });
+
+    toggleErr.addEventListener('click', () => {
+      authErr.hidden = !authErr.hidden;
+    });
+
+    pwToggle.addEventListener('click', () => {
+      const isPw = pwInput.type === 'password';
+      pwInput.type = isPw ? 'text' : 'password';
+      pwIcon.textContent = isPw ? 'visibility_off' : 'visibility';
+    });
+  </script>
+
+
+</body></html>

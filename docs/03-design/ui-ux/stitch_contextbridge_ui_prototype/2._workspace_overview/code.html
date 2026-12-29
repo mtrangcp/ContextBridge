@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Overview — ContextBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F464',
+        'on-primary': '#163E34',
+        'primary-container': '#ECF9C7',
+        'on-primary-container': '#163E34',
+        'secondary': '#163E34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5ECE8',
+        'on-secondary-container': '#163E34',
+        'tertiary': '#FF795E',
+        'on-tertiary': '#172924',
+        'tertiary-container': '#FFE8E3',
+        'on-tertiary-container': '#9D332B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E8',
+        'on-success-container': '#163E34',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#9D332B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE8E3',
+        'on-error-container': '#9D332B',
+        'background': '#F8F7F2',
+        'on-background': '#172924',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F5EF',
+        'surface-container': '#F1F3EC',
+        'surface-container-high': '#E6EAE0',
+        'on-surface': '#172924',
+        'on-surface-variant': '#55655B',
+        'outline': '#69786F',
+        'outline-variant': '#E1E5DC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed 248px Warm Sidebar -->
+    <aside class="w-[248px] shrink-0 bg-surface-container border-r border-outline-variant min-h-[1024px] flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="flex items-center gap-gutter-sm">
+            <svg viewBox="0 0 36 36" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="12" fill="#163E34"></rect>
+              <path d="M9 21C9 14.9249 13.4772 10 18 10C22.5228 10 27 14.9249 27 21" stroke="#C7F464" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M12 24.5C14.5 21.5 21.5 21.5 24 24.5" stroke="#DDF3E8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="9.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="26.5" cy="22" r="3" fill="#C7F464"></circle>
+              <circle cx="18" cy="10.5" r="2.2" fill="#FFFFFF"></circle>
+            </svg>
+            <span class="font-headline text-title-lg font-bold text-on-surface" data-design-text-token="title-lg">ContextBridge</span>
+          </a>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary border border-secondary shrink-0"></span>
+            <span class="font-label text-label-lg text-on-surface font-medium truncate" data-design-text-token="label-lg">ContextBridge</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">unfold_more</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../02-workspace-overview/WorkspaceOverview.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../03-knowledge-hub/KnowledgeHub.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Knowledge Hub</span>
+          </a>
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Context Studio</span>
+          </a>
+          <a href="../07-package-history/PackageHistory.html" class="min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Packages</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-xs text-on-surface-variant" data-design-text-token="label-xs">v0.2</span>
+          </a>
+        </nav>
+
+        <!-- EXPLORE Section -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <span class="px-gutter-md py-gutter-xs font-label text-label-xs uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-xs">Explore</span>
+          <a href="../08-ai-playground-evaluation/AiPlaygroundEvaluation.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+              <span data-design-text-token="label-sm">AI Playground</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </a>
+          <a href="../08-ai-playground-evaluation/AiPlaygroundEvaluation.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-sm">Evaluation</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </a>
+          <div class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+              <span data-design-text-token="label-sm">TokenPilot</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </div>
+          <div class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant flex items-center justify-between font-label text-label-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-sm">Integrations</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-xs" data-design-text-token="label-xs">Planned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Account & Settings -->
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="../10-workspace-management/WorkspaceManagement.html" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center gap-gutter-sm font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm">Settings</span>
+        </a>
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold inline-flex items-center justify-center">AM</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Alex Morgan</span>
+              <span class="font-body text-label-xs text-on-surface-variant" data-design-text-token="label-xs">Owner</span>
+            </div>
+          </div>
+          <a href="../01-authentication/Authentication.html" aria-label="Sign out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workbench Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-[64px] px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Workspace</span>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-label text-label-lg text-on-surface font-semibold" data-design-text-token="label-lg">ContextBridge</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../04-add-edit-knowledge/AddEditKnowledge.html" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add knowledge</span>
+          </a>
+          <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container inline-flex items-center gap-gutter-sm font-label text-label-lg font-semibold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Build Context</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="px-gutter-xl py-gutter-lg max-w-[1160px] w-full flex flex-col gap-gutter-lg">
+        <!-- Warm Feature Banner -->
+        <section class="rounded-lg bg-success-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm font-semibold" data-design-text-token="label-sm">Ready to build context?</span>
+              <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+                ContextBridge Workbench
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Curate approved engineering decisions once, then assemble deterministic, token-budgeted packages for your coding assistant.
+              </p>
+            </div>
+            <a href="../05-context-studio-build/ContextStudioBuild.html" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary hover:opacity-90 inline-flex items-center gap-gutter-sm font-label text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">Open Context Studio</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Three Clear Next Steps -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <a href="../04-add-edit-knowledge/AddEditKnowledge.html" class="bg-surface-container-lowest rounded-md p-gutter-md border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span class="font-label text-label-sm text-secondary font-semibold" data-design-text-token="label-sm">1. Add knowledge</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Upload .md or .txt architecture docs and mark approved rules.</span>
+            </a>
+            <a href="../05-context-studio-build/ContextStudioBuild.html" class="bg-surface-container-lowest rounded-md p-gutter-md border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span class="font-label text-label-sm text-secondary font-semibold" data-design-text-token="label-sm">2. Build context</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Describe your task, set a token budget, and review ranked sources.</span>
+            </a>
+            <a href="../06-context-package-review/ContextPackageReview.html" class="bg-surface-container-lowest rounded-md p-gutter-md border border-outline-variant hover:border-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <span class="font-label text-label-sm text-secondary font-semibold" data-design-text-token="label-sm">3. Review &amp; export</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verify token fit and copy or export traceable Markdown.</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Workspaces Row & Illustrative Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your workspaces</h2>
+              <a href="../10-workspace-management/WorkspaceManagement.html" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Manage workspaces</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <a href="../10-workspace-management/WorkspaceManagement.html" class="bg-surface-container-lowest border-2 border-secondary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">ContextBridge</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-xs font-semibold" data-design-text-token="label-xs">Active</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Core Java 21 + Spring Boot (TBD) + Gradle Kotlin DSL workbench docs.
+                </p>
+                <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 docs • 4 ready</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Owner</span>
+                </div>
+              </a>
+
+              <a href="../10-workspace-management/WorkspaceManagement.html" class="bg-surface-container-lowest border border-outline-variant hover:border-secondary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">CommerceApp</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-xs" data-design-text-token="label-xs">Standby</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Checkout domain rules, inventory invariants, and API guidelines.
+                </p>
+                <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9 docs • 9 ready</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Switch →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Illustrative Counts & Readiness -->
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Workspace readiness</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-xs" data-design-text-token="label-xs">Illustrative</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm py-gutter-sm border-y border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">4</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ready docs</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">2</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Approved</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Superseded</span>
+              </div>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-success text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface font-medium">TECH_STACK.md</strong> and <strong class="text-on-surface font-medium">DECISION_LOG.md</strong> indexed.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-warning text-[20px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface font-medium">OLD_BACKEND_NOTES.md</strong> marked Superseded (excluded).</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Recently Updated Decisions -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Recently updated decisions</h2>
+            <a href="../03-knowledge-hub/KnowledgeHub.html" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Open Knowledge Hub →</a>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <a href="../11-knowledge-detail/KnowledgeDetail.html" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low px-gutter-sm rounded transition-colors duration-state-change">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-mono-md text-on-surface font-medium" data-design-text-token="mono-md">docs/00-project/TECH_STACK.md</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Approved: Java 21, Spring Boot (version TBD), Gradle Kotlin DSL + Wrapper, modular monolith</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Approved • v2.1</span>
+            </a>
+            <a href="../11-knowledge-detail/KnowledgeDetail.html" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low px-gutter-sm rounded transition-colors duration-state-change">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-mono-md text-on-surface font-medium" data-design-text-token="mono-md">docs/adr/DECISION_LOG.md</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ADR-014: Modular monolith boundaries (PostgreSQL/pgvector &amp; Flyway pending validation)</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Approved • v1.8</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

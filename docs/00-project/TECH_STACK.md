@@ -27,6 +27,8 @@ ContextBridge theo định hướng đề xuất **Web-first, API-first, Integra
 
 Vite phục vụ SPA tại `localhost:5174` với `strictPort: true`. [package-lock.json](../../frontend/package-lock.json) lưu cây dependency để tái lập bằng `npm ci`.
 
+CB-003B xác nhận giữ frontend stack hiện tại cho React prototype. Stitch Citrus Bridge là nguồn tham chiếu thiết kế. Triển khai UI với mock data trước, rồi tích hợp backend theo nhiệm vụ được giao. Route, component, token CSS và mock architecture trong kế hoạch đang ở mức đề xuất. [UI_DESIGN_SYSTEM.md](../03-design/ui-ux/UI_DESIGN_SYSTEM.md) · [UI_IMPLEMENTATION_PLAN.md](../03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md)
+
 ## Quyết định đã phê duyệt về build backend
 
 - Dùng Gradle thay Maven, với Kotlin DSL (`build.gradle.kts`) và Gradle Wrapper.

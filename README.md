@@ -45,6 +45,14 @@ npm run build
 - [Nhật ký sử dụng AI](docs/ai-usage/AI_USAGE_LOG.md)
 - [Quy tắc làm việc với AI Agent](AGENTS.md)
 
+## Tham chiếu UI/UX
+
+Project Owner chọn Google Stitch Citrus Bridge làm nguồn tham chiếu cho React prototype. Bộ export nằm trong [thư mục Stitch](docs/03-design/ui-ux/stitch_contextbridge_ui_prototype/). Prototype ưu tiên mock data trước khi tích hợp backend.
+
+- [Danh mục 14 màn hình và ánh xạ tính năng](docs/03-design/ui-ux/UI_SCREEN_INVENTORY.md)
+- [Phân tích Citrus Bridge](docs/03-design/ui-ux/UI_DESIGN_SYSTEM.md)
+- [Kế hoạch triển khai React UI](docs/03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md)
+
 ## Tổ chức repository
 
 - `docs/` lưu tài liệu theo giai đoạn SDLC, nhật ký quyết định và nhật ký sử dụng AI.

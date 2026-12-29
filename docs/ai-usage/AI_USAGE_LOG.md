@@ -39,3 +39,10 @@
 - **Kiểm chứng cài đặt và build:** `npm ci --engine-strict --strict-peer-deps`, `npm run lint`, `npm run format:check`, `npm run typecheck` và `npm run build` đều thành công. `npm ls --depth=0` xác nhận các dependency trực tiếp.
 - **Kiểm chứng trình duyệt:** Vite khởi chạy tại `localhost:5174`. Chrome headless hiển thị Home và NotFound, giữ NotFound khi tải lại đường dẫn lồng nhau, điều hướng về Home trong SPA và áp dụng CSS Tailwind. Phiên Vite thứ hai báo lỗi khi cổng 5174 đã được dùng.
 - **Kiểm chứng repository:** `git diff --check` và kiểm tra whitespace bổ sung cho file mới đều đạt. `git check-attr` và `git hash-object` xác nhận quy tắc line ending và bảo toàn mẫu nhị phân. Thư mục backend vẫn chỉ có `.gitkeep`. CB-002B đang chờ Project Owner review.
+
+## 2026-12-29 — CB-003B / T23
+
+- **Project Owner:** Xác nhận CB-002B và CB-003A là Accepted, CB-002C chưa bắt đầu. Chọn Stitch Citrus Bridge và thứ tự mock trước tích hợp backend. Xác nhận phạm vi Core, mở rộng có điều kiện và tương lai cho F01–F16.
+- **Codex:** Đọc tĩnh 14 HTML và Design System Markdown, đối chiếu trực quan 14 PNG. Đọc đặc tả trên Google Docs và nội dung báo cáo quản lý trên Google Drive. Dự án Stitch trực tuyến chưa đọc được qua công cụ truy cập. Bản export local là nguồn thiết kế đã kiểm chứng.
+- **Đầu ra:** [Danh mục màn hình](../03-design/ui-ux/UI_SCREEN_INVENTORY.md), [phân tích Design System](../03-design/ui-ux/UI_DESIGN_SYSTEM.md) và [kế hoạch triển khai](../03-design/ui-ux/UI_IMPLEMENTATION_PLAN.md). Đồng bộ trạng thái nghiệm thu, tầm nhìn, backlog và các quyết định đã xác nhận. Kiến trúc UI, route và mock data là đề xuất.
+- **Kiểm chứng:** Đối chiếu mã T07 và T22–T28 với báo cáo quản lý. Kiểm tra liên kết nội bộ, Git diff, whitespace và so sánh SHA-256 của 29 tệp Stitch trước và sau cập nhật. CB-003B hoàn thành và chờ Project Owner review.
