@@ -1,6 +1,6 @@
 # Kế hoạch triển khai React UI prototype
 
-Bản kế hoạch từ CB-003B / T23, cập nhật App Shell và routes thực tế sau CB-004B / T25. Kiểu dữ liệu và các chức năng tiếp theo vẫn là đề xuất kỹ thuật. Project Owner đã phê duyệt Stitch Citrus Bridge, giữ stack hiện tại và ưu tiên mock data trước tích hợp backend. [Danh mục Stitch](UI_SCREEN_INVENTORY.md) · [Citrus Bridge](UI_DESIGN_SYSTEM.md) · [Stack hiện tại](../../00-project/TECH_STACK.md)
+Bản kế hoạch từ CB-003B / T23, cập nhật route thực tế của CB-004B / T25 và shared mock fixtures của CB-004D Part 1 / T27. Project Owner đã phê duyệt Stitch Citrus Bridge, giữ stack hiện tại và ưu tiên mock data trước tích hợp backend. [Danh mục Stitch](UI_SCREEN_INVENTORY.md) · [Citrus Bridge](UI_DESIGN_SYSTEM.md) · [Stack hiện tại](../../00-project/TECH_STACK.md)
 
 ## Baseline
 
@@ -45,28 +45,32 @@ frontend/src/
 │   ├── ui/                 Primitive và shared UI đã dùng lặp lại
 │   └── layout/             AuthLayout, AppLayout, WorkspaceNavigation
 ├── features/               auth, workspaces, knowledge, context
-└── mocks/                  Fixtures và thao tác giả lập dùng chung
+└── mocks/                  demoIds.ts, types.ts, fixtures.ts
 ```
 
 Chỉ tạo thư mục khi xuất hiện component/file đầu tiên. Giữ component chỉ dùng một lần cạnh feature. Auth form dùng state cục bộ. Chỉ dùng React Context cho phiên demo hoặc workspace selection nếu nhiều màn hình cần chia sẻ. Giữ dependency hiện tại.
 
 ## Mock data và ranh giới tích hợp
 
-| Model TypeScript đề xuất | Trường chính và quan hệ |
-| --- | --- |
-| `DemoSession` | `userId`, `displayName`, trạng thái signed in/expired. Không chứa mật khẩu, token xác thực hoặc dữ liệu thực. |
-| `Workspace` | `id`, `name`, `description`, `ownerId`. Tài liệu, request và package thuộc workspace. |
-| `KnowledgeDocument` | `id`, `workspaceId`, `title`, `type`, `sourceRef`, `version`, `processingStatus`, `approvalStatus`, `lifecycleStatus`, `updatedAt`. Ba trục độc lập. |
-| `DocumentChunk` | `id`, `documentId`, `ordinal`, `excerpt`, `estimatedTokens`. Dùng dữ liệu tham chiếu thay vì vector thật. |
-| `ContextRequest` | `id`, `workspaceId`, `task`, `tokenBudget`, `filters`. |
-| `RetrievedCandidate` | `chunkId`, `rank`, `estimatedTokens`, `included`, lý do loại. Score minh họa nếu hiển thị. |
-| `ContextPackage` | `id`, `workspaceId`, `requestId`, danh sách item theo thứ tự, `userNotes`, `tokenTotal`, `budgetStatus`. |
-| `ContextPackageItem` | `chunkId`, snapshot `documentId`, `sourceRef`, `version`, trích đoạn, số token và nhãn bắt buộc/tùy chọn cho fixture. |
+### Bộ fixture đã triển khai
 
-- Tạo một bộ fixture có quan hệ xuyên màn hình. Có workspace chính và workspace thứ hai để kiểm tra không lẫn dữ liệu. Workspace chính có nguồn Ready đã duyệt, nguồn Ready chưa duyệt, Superseded, Processing và Failed. Dùng dữ liệu tự tạo, đặt nhãn Demo hoặc Illustrative. Các ADR ID và version trong Stitch chỉ là dữ liệu ví dụ.
-- Luồng demo ưu tiên Sign In → workspace → Hub → thêm hoặc chọn nguồn Ready → Studio → chọn đoạn → Review → sửa và xuất. Có fixture riêng để thử workspace rỗng, tệp bị từ chối, ingest lỗi/retry, Studio đang tải/không có kết quả, và package vượt ngân sách hoặc copy lỗi. Khi không có ứng viên, giữ request và hiển thị cách sửa. Không tạo package rỗng để báo thành công.
-- Tính tổng bằng dữ liệu mock hoặc phép ước lượng được ghi nhãn. Sửa ghi chú hoặc thay chunk làm mất hiệu lực giá trị cũ cho đến khi tính lại. Giữ trace nguồn riêng với nội dung người dùng. Chặn copy/export khi vượt hoặc chưa tính lại. Có thể cho tải tệp do frontend tạo để demo kết quả, với nội dung và định dạng được PO xác nhận.
-- Gom thao tác theo feature, ví dụ `listDocuments(workspaceId)`, `retrieveCandidates(request)` và `assemblePackage(request, selection)`. Component nhận dữ liệu đã chuẩn hóa và trạng thái loading/empty/error/success. Dùng hàm giả lập trả Promise khi cần mô phỏng latency và lỗi. Khi có API thật, thay phần dữ liệu theo feature và đối chiếu mapping, payload, lỗi và quyền với contract được duyệt. Kiểm tra quyền, lưu dữ liệu, indexing, ranking và token accounting thực thuộc backend. Các model trên phục vụ prototype.
+`src/mocks/demoIds.ts` dùng chung ID `contextbridge` và `demo-package` với router. `types.ts` định nghĩa DemoUser, Workspace, KnowledgeDocument, DocumentChunk, ContextRequest, RetrievalCandidate, SourceCitation, ContextPackage, TokenBudget và TokenUsage. Đây là kiểu dữ liệu trình diễn của frontend. [ID dùng chung](../../../frontend/src/mocks/demoIds.ts) · [TypeScript types](../../../frontend/src/mocks/types.ts) · [Fixtures](../../../frontend/src/mocks/fixtures.ts)
+
+`fixtures.ts` export `demoFixtures`, `mockScenarios`, `isApprovedAndCurrent` và `proposedPrototypeMinimum`. Trong CB-004C, dùng `demoFixtures.knowledgeSummary` ở Overview, `documents` và `chunks` ở Knowledge Hub, `request` và `candidates` ở Studio, `package` ở Review. Tra `documentId` và `chunkId` của candidate/citation để lấy trích đoạn, đường dẫn, phiên bản và số token từ cùng nguồn. Luồng đi từ Alex Morgan và workspace ContextBridge đến nhiệm vụ chuẩn bị Backend Foundation, rồi xem gói có trích dẫn. Email demo dùng miền `example.test`.
+
+Bộ mẫu có 9 tài liệu, 7 chunk, 6 tài liệu Ready, 3 nguồn Approved & current và 1 nguồn Superseded. Fixture của Overview suy ra các số liệu từ danh sách Hub. Mẫu Studio có 4 ứng viên theo thứ tự cố định, tất cả thuộc nguồn đồng thời Ready, Approved và Active. Gói chính dùng 3 đoạn từ TECH_STACK.md, DECISION_LOG.md và AGENTS.md. Phiên bản, trạng thái xử lý và tỷ lệ liên quan là dữ liệu trình diễn. Các trích đoạn giữ rõ công nghệ nào đã duyệt và công nghệ nào còn là đề xuất.
+
+| Scenario | Dữ liệu đã chuẩn bị |
+| --- | --- |
+| `normal` | Bộ fixture đầy đủ. Gói chính có 1.300 token nguồn + 120 overhead = 1.420 / 2.000. |
+| `empty` | Cùng workspace mẫu, danh sách tri thức trống và số liệu tổng hợp bằng 0. |
+| `processing` | Tham chiếu PROJECT_STATUS.md ở trạng thái Processing. |
+| `error` | Tham chiếu API_NOTES.md ở trạng thái Failed với thông báo phục hồi mẫu. |
+| `noResults` | Yêu cầu mẫu khác, danh sách ứng viên trống và package là `null`. |
+| `overBudget` | 2.200 token nguồn + 120 overhead = 2.320 / 2.000. Giữ các đoạn bắt buộc và khóa copy/export. |
+| `needsRecompute` | Có ghi chú mới. `lastComputedUsage` giữ phép tính minh họa cũ và copy/export bị khóa. |
+
+Overhead minh họa gồm phần nhiệm vụ, tiêu đề và định dạng/trích dẫn. Số token mang nhãn `illustrative`. Mốc tối thiểu 100 vẫn là **đề xuất** cho prototype. Hai biến thể package dùng ID fixture riêng và không mở thêm route. Việc chọn scenario, giả lập chuyển trạng thái phản hồi, tính lại và tương tác UI thuộc CB-004C và CB-004D Part 2. Khi tích hợp, đối chiếu ánh xạ dữ liệu, quyền và lỗi với API được duyệt.
 
 ## Ưu tiên, mã nhiệm vụ và kiểm chứng
 
@@ -74,14 +78,14 @@ Chỉ tạo thư mục khi xuất hiện component/file đầu tiên. Giữ comp
 | --- | --- | --- |
 | 1 | CB-004A ↔ T24 | Citrus Bridge tokens, global CSS và primitive thiết yếu. Đối chiếu palette, font, spacing, focus, sizing với nguồn. |
 | 2 | CB-004B ↔ T25 | AuthLayout, AppLayout, workspace navigation, router, font và favicon. |
-| 3 | CB-004D Part 1 ↔ T27 | Nhiệm vụ tiếp theo dự kiến. Chuẩn bị shared mock fixtures tối thiểu cho T26. Part 1 chưa hoàn tất toàn bộ T27. |
+| 3 | CB-004D Part 1 ↔ T27 | Shared mock fixtures đã chuẩn bị cho T26, chờ Project Owner review. Part 1 chưa hoàn tất toàn bộ T27. |
 | 4 | CB-004C ↔ T26 | Dựng theo thứ tự Sign In → Overview → Knowledge Hub → Context Studio → Review & Export. Ưu tiên luồng xuyên suốt. |
 | 5 | CB-004D phần còn lại ↔ T27 | Bổ sung loading/empty/error/success và các trạng thái ngoại lệ. |
 | 6 | CB-004E ↔ T28 | Kiểm tra UI, điều hướng, responsive, keyboard và luồng demo. Đối chiếu Stitch, ghi bằng chứng, chờ PO nghiệm thu. |
 
 Kế hoạch quản lý ghi T26 phụ thuộc T25 và T27. Vì vậy, hợp nhất một bộ fixture nhỏ trong T27 trước khi nối luồng T26, rồi hoàn thiện các tình huống ngoại lệ khi màn hình sẵn sàng. T22 là CB-003A. T23 là CB-003B. T07 là CB-002C và cần xác minh tương thích Java/Gradle/Spring trước khi thực hiện. Giữ F09/F10/F16 ngoài đường găng của demo Core.
 
-Mã nhiệm vụ trong báo cáo quản lý khớp yêu cầu CB-003B. Bản báo cáo đã đối chiếu khi thực hiện CB-003B còn ghi T22/T23 là Chưa bắt đầu. Repository hiện ghi CB-003A, CB-003B và CB-004A là Accepted. Trạng thái trong báo cáo quản lý nằm ngoài cập nhật repository này.
+Mã nhiệm vụ trong báo cáo quản lý khớp yêu cầu CB-003B. Bản báo cáo đã đối chiếu khi thực hiện CB-003B còn ghi T22/T23 là Chưa bắt đầu. Repository hiện ghi CB-003A, CB-003B, CB-004A và CB-004B là Accepted. Trạng thái trong báo cáo quản lý nằm ngoài cập nhật repository này.
 
 Dự án bắt đầu 14/12/2026, bảo vệ 18/01/2027, giảng viên Nguyễn Quảng An. Quỹ lập kế hoạch khoảng 24 giờ/tuần, điều chỉnh theo thực tế. Đặt ưu tiên cho DocMind AI trước 09/01/2027 và xem lại nguồn lực trước khi thêm màn hình quản lý hoặc mở rộng. [Báo cáo quản lý dự án](https://docs.google.com/spreadsheets/d/1kZdGlWCcDmsLfeUVAw2KZ-Yx_ej2zrwM/edit)
 

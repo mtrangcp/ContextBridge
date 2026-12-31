@@ -1,8 +1,9 @@
 import { matchPath } from "react-router";
+import { demoPackageId, demoWorkspace } from "../mocks/demoIds";
+
+export { demoPackageId, demoWorkspace } from "../mocks/demoIds";
 
 export const workspaceList = "/workspaces";
-export const demoWorkspace = { id: "contextbridge", name: "ContextBridge" };
-export const demoPackageId = "demo-package";
 export const demoOverview = `${workspaceList}/${demoWorkspace.id}`;
 
 export const workspaceSections = [
